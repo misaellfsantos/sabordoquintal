@@ -393,28 +393,32 @@ select option {
     font-size: 13px;
 }
 
-/* ================= RODAPÉ ================= */
+/* ================= FOOTER ================= */
 
 footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
     width: 100%;
-    min-height: 55px;
-    background-color: #f5e9cd;
+    min-height: 40px;
+    background-color: #f4e7cf;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 8px 15px;
+    justify-content: space-between;
+    padding: 8px 30px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
     box-sizing: border-box;
-    z-index: 1000;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-    font-size: 13px;
 }
 
 footer p {
     margin: 0;
-    text-align: center;
+}
+
+footer a {
+    color: #111;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
 
 /* ================= MINIATURAS DOS PRODUTOS ================= */
@@ -596,7 +600,10 @@ footer p {
     }
 
     footer {
-        font-size: 11px;
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+        padding: 10px;
     }
 }
 
