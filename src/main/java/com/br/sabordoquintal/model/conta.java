@@ -32,6 +32,10 @@ public class conta {
     @Column(name = "tipo_foto_perfil")
     private String tipoFotoPerfil;
 
+    // Tipo de acesso: CLIENTE ou ADMIN
+    @Column(nullable = false)
+    private String tipo = "CLIENTE";
+
     public conta() {
     }
 
@@ -39,6 +43,7 @@ public class conta {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
+        this.tipo = "CLIENTE";
     }
 
     public Long getId() {
@@ -95,5 +100,13 @@ public class conta {
 
     public void setTipoFotoPerfil(String tipoFotoPerfil) {
         this.tipoFotoPerfil = tipoFotoPerfil;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 }

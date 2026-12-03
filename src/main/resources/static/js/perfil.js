@@ -22,7 +22,7 @@ function pegarDadosLogin() {
 }
 
 
-// ================= CARREGAR FOTO DO BANCO =================
+// ================= CARREGAR FOTO =================
 
 async function carregarFotoPerfil() {
 
@@ -49,8 +49,12 @@ async function carregarFotoPerfil() {
 
         const imagem = await resposta.blob();
 
-        const urlImagem = URL.createObjectURL(imagem);
+        if (!imagem.type.startsWith("image/")) {
+            fotoPerfil.src = "/img/perfil.png";
+            return;
+        }
 
+        const urlImagem = URL.createObjectURL(imagem);
         const urlAnterior = fotoPerfil.dataset.urlImagem;
 
         fotoPerfil.src = urlImagem;
@@ -63,8 +67,8 @@ async function carregarFotoPerfil() {
     } catch (erro) {
 
         console.error("Erro ao carregar foto:", erro);
-
         fotoPerfil.src = "/img/perfil.png";
+
     }
 }
 
@@ -78,29 +82,26 @@ function abrirPerfil() {
     if (usuarioLogado !== "true") {
 
         alert("Faça login para acessar o perfil.");
-
         window.location.href = "/login";
+        return;
 
+    }
+
+    const telaPerfil = document.getElementById("telaPerfil");
+
+    if (!telaPerfil) {
+        console.error("Elemento telaPerfil não encontrado.");
         return;
     }
 
     pegarDadosLogin();
 
-    const telaPerfil = document.getElementById("telaPerfil");
+    telaPerfil.classList.add("ativa");
 
-    if (telaPerfil) {
+    document.body.style.overflow = "hidden";
 
-        telaPerfil.classList.add("ativa");
+    carregarFotoPerfil();
 
-        document.body.style.overflow = "hidden";
-
-        carregarFotoPerfil();
-
-    } else {
-
-        console.error("Elemento telaPerfil não encontrado.");
-
-    }
 }
 
 
@@ -109,16 +110,19 @@ function abrirPerfil() {
 function fecharPerfil() {
 
     const telaPerfil = document.getElementById("telaPerfil");
+    const telaReservas = document.getElementById("telaReservas");
+    const telaPedidos = document.getElementById("telaPedidos");
 
-    if (telaPerfil) {
-        telaPerfil.classList.remove("ativa");
-    }
+    if (telaPerfil) telaPerfil.classList.remove("ativa");
+    if (telaReservas) telaReservas.classList.remove("ativa");
+    if (telaPedidos) telaPedidos.classList.remove("ativa");
 
     document.body.style.overflow = "";
+
 }
 
 
-// ================= ALTERAR FOTO E SALVAR NO MYSQL =================
+// ================= ALTERAR FOTO =================
 
 function configurarFotoPerfil() {
 
@@ -137,13 +141,10 @@ function configurarFotoPerfil() {
         if (!email) {
 
             alert("Não foi possível identificar sua conta.");
-
             this.value = "";
-
             return;
-        }
 
-        // Verificar formato da imagem
+        }
 
         const formatosPermitidos = [
             "image/jpeg",
@@ -155,21 +156,17 @@ function configurarFotoPerfil() {
         if (!formatosPermitidos.includes(arquivo.type)) {
 
             alert("Selecione uma imagem JPG, PNG, WEBP ou GIF.");
-
             this.value = "";
-
             return;
-        }
 
-        // Verificar tamanho máximo de 5 MB
+        }
 
         if (arquivo.size > 5 * 1024 * 1024) {
 
             alert("A imagem deve ter no máximo 5 MB.");
-
             this.value = "";
-
             return;
+
         }
 
         const dados = new FormData();
@@ -187,21 +184,16 @@ function configurarFotoPerfil() {
             const resultado = await resposta.json();
 
             if (!resposta.ok) {
-
                 throw new Error(
                     resultado.mensagem || "Erro ao salvar a foto."
                 );
             }
 
-            alert("Foto de perfil atualizada com sucesso!");
-
-            // Atualizar a imagem com o conteúdo enviado
             const fotoPerfil = document.getElementById("fotoPerfil");
 
             if (fotoPerfil) {
 
                 const urlAnterior = fotoPerfil.dataset.urlImagem;
-
                 const novaUrl = URL.createObjectURL(arquivo);
 
                 fotoPerfil.src = novaUrl;
@@ -210,22 +202,27 @@ function configurarFotoPerfil() {
                 if (urlAnterior) {
                     URL.revokeObjectURL(urlAnterior);
                 }
+
             }
+
+            alert("Foto de perfil atualizada com sucesso!");
 
         } catch (erro) {
 
             console.error("Erro ao salvar foto:", erro);
 
-            alert(erro.message || "Não foi possível salvar a foto no banco.");
+            alert(
+                erro.message || "Não foi possível salvar a foto."
+            );
 
         } finally {
 
-            // Permite selecionar novamente o mesmo arquivo
             this.value = "";
 
         }
 
     });
+
 }
 
 
@@ -240,28 +237,32 @@ async function abrirReservas() {
     if (!telaReservas || !lista) {
 
         alert("Área de reservas não encontrada.");
+        return;
+
+    }
+
+    const telefone = localStorage.getItem("telefoneUsuario");
+
+    if (!telefone) {
+
+        lista.textContent = "Telefone não encontrado na sua conta.";
+        telaReservas.classList.add("ativa");
+
+        if (telaPerfil) telaPerfil.classList.add("ativa");
 
         return;
+
     }
 
-    if (telaPerfil) {
-        telaPerfil.classList.remove("ativa");
-    }
+    fecharTelaPedidos();
+
+    if (telaPerfil) telaPerfil.classList.add("ativa");
 
     telaReservas.classList.add("ativa");
 
     document.body.style.overflow = "hidden";
 
     lista.textContent = "Carregando reservas...";
-
-    const telefone = localStorage.getItem("telefoneUsuario");
-
-    if (!telefone) {
-
-        lista.textContent = "Telefone não encontrado.";
-
-        return;
-    }
 
     try {
 
@@ -271,7 +272,7 @@ async function abrirReservas() {
         );
 
         if (!resposta.ok) {
-            throw new Error("Erro ao buscar reservas.");
+            throw new Error("Não foi possível consultar as reservas.");
         }
 
         const reservas = await resposta.json();
@@ -283,9 +284,10 @@ async function abrirReservas() {
         console.error("Erro ao carregar reservas:", erro);
 
         lista.textContent =
-            "Não foi possível carregar suas reservas.";
+            "Não foi possível carregar suas reservas. Verifique a conexão com o servidor.";
 
     }
+
 }
 
 
@@ -299,33 +301,34 @@ function mostrarReservas(reservas) {
 
     lista.replaceChildren();
 
-    if (!reservas || reservas.length === 0) {
+    if (!Array.isArray(reservas) || reservas.length === 0) {
 
         lista.textContent = "Você ainda não possui reservas.";
-
         return;
+
     }
 
     reservas.forEach(reserva => {
 
         const card = document.createElement("div");
-
         card.className = "reserva-item";
 
         const data = reserva.dataReserva
-            ? reserva.dataReserva.split("-").reverse().join("/")
+            ? String(reserva.dataReserva).split("-").reverse().join("/")
             : "Não informada";
 
         const campos = [
+            ["Cliente", reserva.nomeCliente || "Não informado"],
             ["Data", data],
             ["Horário", reserva.horario || "Não informado"],
             ["Pessoas", reserva.quantidadePessoas || "Não informado"],
+            ["Ambiente", reserva.ambiente || "Não informado"],
             ["Mesa", reserva.mesa || "Não informada"],
+            ["Observações", reserva.observacoes || "Nenhuma"],
             ["Status", reserva.status || "PENDENTE"]
         ];
 
         const titulo = document.createElement("h3");
-
         titulo.textContent = "Minha reserva";
 
         card.appendChild(titulo);
@@ -333,14 +336,12 @@ function mostrarReservas(reservas) {
         campos.forEach(([nome, valor]) => {
 
             const p = document.createElement("p");
-
             const strong = document.createElement("strong");
 
             strong.textContent = nome + ": ";
 
             p.appendChild(strong);
-
-            p.appendChild(document.createTextNode(valor));
+            p.appendChild(document.createTextNode(String(valor)));
 
             card.appendChild(p);
 
@@ -366,11 +367,241 @@ function fecharReservas() {
 
     if (telaPerfil) {
         telaPerfil.classList.add("ativa");
-        pegarDadosLogin();
-        carregarFotoPerfil();
     }
 
     document.body.style.overflow = "hidden";
+
+    pegarDadosLogin();
+
+}
+
+
+// ================= ABRIR MEUS PEDIDOS =================
+
+async function abrirPedidos() {
+
+    const telaPerfil = document.getElementById("telaPerfil");
+    const telaPedidos = document.getElementById("telaPedidos");
+    const lista = document.getElementById("listaPedidos");
+
+    if (!telaPedidos || !lista) {
+
+        alert("Área de pedidos não encontrada.");
+        return;
+
+    }
+
+    const email = localStorage.getItem("emailUsuario");
+
+    if (!email) {
+
+        lista.textContent = "E-mail não encontrado na sua conta.";
+
+        telaPedidos.classList.add("ativa");
+
+        if (telaPerfil) telaPerfil.classList.add("ativa");
+
+        return;
+
+    }
+
+    const telaReservas = document.getElementById("telaReservas");
+
+    if (telaReservas) {
+        telaReservas.classList.remove("ativa");
+    }
+
+    if (telaPerfil) {
+        telaPerfil.classList.add("ativa");
+    }
+
+    telaPedidos.classList.add("ativa");
+
+    document.body.style.overflow = "hidden";
+
+    lista.textContent = "Carregando pedidos...";
+
+    try {
+
+        const resposta = await fetch(
+            "/api/pedidos/meus?email=" +
+            encodeURIComponent(email)
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível consultar seus pedidos.");
+        }
+
+        const pedidos = await resposta.json();
+
+        mostrarPedidos(pedidos);
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar pedidos:", erro);
+
+        lista.textContent =
+            "Não foi possível carregar seus pedidos. Verifique a conexão com o servidor.";
+
+    }
+
+}
+
+
+// ================= MOSTRAR MEUS PEDIDOS =================
+
+function mostrarPedidos(pedidos) {
+
+    const lista = document.getElementById("listaPedidos");
+
+    if (!lista) return;
+
+    lista.replaceChildren();
+
+    if (!Array.isArray(pedidos) || pedidos.length === 0) {
+
+        lista.textContent = "Você ainda não possui pedidos.";
+        return;
+
+    }
+
+    pedidos.forEach(pedido => {
+
+        const card = document.createElement("div");
+        card.className = "reserva-item";
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = "Pedido #" + (pedido.id || "Não informado");
+
+        card.appendChild(titulo);
+
+        const dataPedido = pedido.dataPedido
+            ? new Date(pedido.dataPedido).toLocaleString("pt-BR")
+            : "Não informada";
+
+        adicionarCampoPedido(card, "Data", dataPedido);
+
+        adicionarCampoPedido(
+            card,
+            "Status",
+            pedido.status || "Não informado"
+        );
+
+        const itens = document.createElement("div");
+        itens.className = "pedido-itens-perfil";
+
+        const tituloItens = document.createElement("strong");
+        tituloItens.textContent = "Itens do pedido:";
+
+        itens.appendChild(tituloItens);
+
+        const listaItens = pedido.itens || pedido.itensPedido || [];
+
+        if (Array.isArray(listaItens) && listaItens.length > 0) {
+
+            listaItens.forEach(item => {
+
+                const p = document.createElement("p");
+
+                const nome =
+                    item.nomeProduto ||
+                    item.produto?.nome ||
+                    "Produto";
+
+                const quantidade = item.quantidade || 1;
+
+                const preco = Number(item.precoUnitario || 0);
+
+                p.textContent =
+                    quantidade + "x " + nome +
+                    " - " + preco.toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    });
+
+                itens.appendChild(p);
+
+            });
+
+        } else {
+
+            const p = document.createElement("p");
+
+            p.textContent = "Detalhes dos itens não disponíveis.";
+
+            itens.appendChild(p);
+
+        }
+
+        card.appendChild(itens);
+
+        const total = Number(pedido.total || 0);
+
+        adicionarCampoPedido(
+            card,
+            "Total",
+            total.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            })
+        );
+
+        lista.appendChild(card);
+
+    });
+
+}
+
+
+// ================= ADICIONAR CAMPO DO PEDIDO =================
+
+function adicionarCampoPedido(card, nome, valor) {
+
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = nome + ": ";
+
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(String(valor)));
+
+    card.appendChild(p);
+
+}
+
+
+// ================= FECHAR MEUS PEDIDOS =================
+
+function fecharPedidos() {
+
+    const telaPedidos = document.getElementById("telaPedidos");
+    const telaPerfil = document.getElementById("telaPerfil");
+
+    if (telaPedidos) {
+        telaPedidos.classList.remove("ativa");
+    }
+
+    if (telaPerfil) {
+        telaPerfil.classList.add("ativa");
+    }
+
+    document.body.style.overflow = "hidden";
+
+    pegarDadosLogin();
+
+}
+
+
+// ================= FECHAR OUTRA TELA =================
+
+function fecharTelaPedidos() {
+
+    const telaPedidos = document.getElementById("telaPedidos");
+
+    if (telaPedidos) {
+        telaPedidos.classList.remove("ativa");
+    }
 
 }
 
@@ -383,7 +614,6 @@ function sairDaConta() {
         return;
     }
 
-    // Não apaga a foto nem os dados cadastrados
     localStorage.removeItem("usuarioLogado");
 
     fecharPerfil();
@@ -401,18 +631,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     pegarDadosLogin();
 
-    carregarFotoPerfil();
-
     document.addEventListener("keydown", function (evento) {
 
         if (evento.key === "Escape") {
 
+            const telaPedidos = document.getElementById("telaPedidos");
             const telaReservas = document.getElementById("telaReservas");
+            const telaPerfil = document.getElementById("telaPerfil");
 
-            if (telaReservas && telaReservas.classList.contains("ativa")) {
+            if (telaPedidos && telaPedidos.classList.contains("ativa")) {
+
+                fecharPedidos();
+
+            } else if (telaReservas && telaReservas.classList.contains("ativa")) {
+
                 fecharReservas();
-            } else {
+
+            } else if (telaPerfil && telaPerfil.classList.contains("ativa")) {
+
                 fecharPerfil();
+
             }
 
         }

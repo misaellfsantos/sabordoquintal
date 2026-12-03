@@ -26,7 +26,7 @@ public class ContaController {
     }
 
     // =========================
-    // CADASTRO DE CONTA
+    // CADASTRO DE CLIENTE
     // =========================
 
     @PostMapping("/cadastro")
@@ -71,8 +71,10 @@ public class ContaController {
         novaConta.setTelefone(
                 telefone == null ? "" : telefone.trim()
         );
-
         novaConta.setSenha(passwordEncoder.encode(senha));
+
+        // Cadastro pelo site nunca cria administrador
+        novaConta.setTipo("CLIENTE");
 
         repository.save(novaConta);
 
@@ -83,7 +85,7 @@ public class ContaController {
     }
 
     // =========================
-    // LOGIN DE CONTA
+    // LOGIN DE CLIENTE
     // =========================
 
     @PostMapping("/login")
@@ -107,28 +109,7 @@ public class ContaController {
         conta usuario = repository.findByEmail(email)
                 .orElse(null);
 
-        if (usuario == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                    Map.of("mensagem",
-                            "E-mail ou senha incorretos.")
-            );
-        }
-
-        if (usuario.getSenha() == null ||
-                usuario.getSenha().isBlank()) {
-
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                    Map.of("mensagem",
-                            "E-mail ou senha incorretos.")
-            );
-        }
-
-        boolean senhaCorreta = passwordEncoder.matches(
-                senha,
-                usuario.getSenha()
-        );
-
-        if (!senhaCorreta) {
+        if (!senhaCorreta(usuario, senha)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
                     Map.of("mensagem",
                             "E-mail ou senha incorretos.")
@@ -145,5 +126,17 @@ public class ContaController {
                                 : usuario.getTelefone()
                 )
         );
+    }
+
+    // =========================
+    // VERIFICAR SENHA
+    // =========================
+
+    private boolean senhaCorreta(conta usuario, String senha) {
+
+        return usuario != null
+                && usuario.getSenha() != null
+                && !usuario.getSenha().isBlank()
+                && passwordEncoder.matches(senha, usuario.getSenha());
     }
 }

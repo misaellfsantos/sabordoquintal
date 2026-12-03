@@ -45,6 +45,7 @@
         <!-- NOME -->
         <h2 id="perfilNome">Usuário</h2>
 
+        <!-- DADOS -->
         <div class="perfil-dados">
 
             <div class="perfil-dado">
@@ -73,6 +74,12 @@
                 Minhas reservas
             </button>
 
+            <button type="button"
+                    class="perfil-botao"
+                    onclick="abrirPedidos()">
+                Meus pedidos
+            </button>
+
             <a th:href="@{/cardapio}"
                class="perfil-botao">
                 Ver cardápio
@@ -88,34 +95,65 @@
 
     </div>
 
-</div>
 
+    <!-- ================= MINHAS RESERVAS ================= -->
 
-<!-- ================= MINHAS RESERVAS ================= -->
+    <div class="tela-reservas" id="telaReservas">
 
-<div class="tela-reservas" id="telaReservas">
+        <div class="reservas-card">
 
-    <div class="reservas-card">
+            <button type="button"
+                    class="perfil-fechar"
+                    onclick="fecharReservas()">
+                &times;
+            </button>
 
-        <button type="button"
-                class="perfil-fechar"
-                onclick="fecharReservas()">
-            &times;
-        </button>
+            <h2 class="titulo-reservas">
+                Minhas reservas
+            </h2>
 
-        <h2 class="titulo-reservas">
-            Minhas reservas
-        </h2>
+            <div id="listaReservas">
+                Carregando reservas...
+            </div>
 
-        <div id="listaReservas">
-            Carregando reservas...
+            <button type="button"
+                    class="botao-voltar-reservas"
+                    onclick="fecharReservas()">
+                Voltar para o perfil
+            </button>
+
         </div>
 
-        <button type="button"
-                class="botao-voltar-reservas"
-                onclick="fecharReservas()">
-            Voltar para o perfil
-        </button>
+    </div>
+
+
+    <!-- ================= MEUS PEDIDOS ================= -->
+
+    <div class="tela-reservas" id="telaPedidos">
+
+        <div class="reservas-card">
+
+            <button type="button"
+                    class="perfil-fechar"
+                    onclick="fecharPedidos()">
+                &times;
+            </button>
+
+            <h2 class="titulo-reservas">
+                Meus pedidos
+            </h2>
+
+            <div id="listaPedidos">
+                Carregando pedidos...
+            </div>
+
+            <button type="button"
+                    class="botao-voltar-reservas"
+                    onclick="fecharPedidos()">
+                Voltar para o perfil
+            </button>
+
+        </div>
 
     </div>
 

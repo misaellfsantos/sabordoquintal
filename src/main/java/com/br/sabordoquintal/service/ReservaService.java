@@ -30,6 +30,19 @@ public class ReservaService {
     }
 
     public List<reserva> buscarPorTelefone(String telefone) {
-        return repository.findByTelefone(telefone);
+
+        if (telefone == null || telefone.isBlank()) {
+            return List.of();
+        }
+
+        String telefoneLimpo = telefone.replaceAll("\\D", "");
+
+        return repository.findAll()
+                .stream()
+                .filter(r -> r.getTelefone() != null)
+                .filter(r -> r.getTelefone()
+                        .replaceAll("\\D", "")
+                        .equals(telefoneLimpo))
+                .toList();
     }
 }

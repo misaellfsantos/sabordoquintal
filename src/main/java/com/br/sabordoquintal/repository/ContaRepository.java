@@ -12,4 +12,5 @@ public interface ContaRepository extends JpaRepository<conta, Long> {
 
     boolean existsByEmail(String email);
 
+    Optional<conta> findByEmailAndTipo(String email, String tipo);
 }

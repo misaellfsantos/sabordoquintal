@@ -1,10 +1,9 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
 
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -16,21 +15,26 @@
 
     <meta name="author" content="Luara Pires">
 
+    <!-- FAVICON -->
     <link rel="icon"
           type="image/png"
-          th:href="@{/img/favicon.png}">
+          th:href="@{/img/favicon.png(v=4)}">
+
+    <link rel="shortcut icon"
+          type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
 
     <title>Sabor do Quintal - Cardápio</title>
 
-    <!-- Bootstrap -->
+    <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
+    <!-- BOOTSTRAP ICONS -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- CSS -->
+    <!-- CSS DO PROJETO -->
     <link rel="stylesheet" th:href="@{/css/perfil.css}">
     <link rel="stylesheet" th:href="@{/css/base.css}">
     <link rel="stylesheet" th:href="@{/css/cardapio.css}">
@@ -39,41 +43,50 @@
 
 <body>
 
-<!-- ================= HEADER ================= -->
-
+<!-- HEADER -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<!-- ================= PERFIL ================= -->
-
+<!-- PERFIL DO USUÁRIO -->
 <div th:replace="~{fragments/perfil :: perfil}"></div>
 
-
+<!-- CONTEÚDO PRINCIPAL -->
 <main>
 
     <div class="container">
 
-        <!-- SEGUNDA -->
-        <section class="dia" id="segunda">
+        <!-- SEGUNDA-FEIRA -->
+        <section class="dia"
+                 id="segunda"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 1])}">
 
             <h1 class="titulo-dia">Segunda-feira</h1>
 
             <div class="row g-4">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 1}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/feijoada.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Feijoada artesanal">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">Feijoada Artesanal</h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Feijão preto encorpado com carnes selecionadas,
-                            arroz, couve refogada, farofa e laranja.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 68,90</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -81,58 +94,47 @@
                         </a>
 
                     </article>
-                </div>
 
-                <div class="col-md-6">
-                    <article class="prato">
-
-                        <img th:src="@{/img/Frango.png}"
-                             class="imagem-prato"
-                             alt="Frango do Chef">
-
-                        <h2 class="nome-prato">Frango do Chef</h2>
-
-                        <p class="descricao">
-                            Galeto assado na brasa com molho de ervas,
-                            batatas rústicas, farofa artesanal e salada.
-                        </p>
-
-                        <p class="preco">R$ 59,90</p>
-
-                        <a th:href="@{/pedido}" class="btn btn-pedir">
-                            <i class="bi bi-cart-plus"></i>
-                            Pedir agora
-                        </a>
-
-                    </article>
                 </div>
 
             </div>
 
         </section>
 
-        <!-- TERÇA -->
-        <section class="dia" id="terca">
+
+        <!-- TERÇA-FEIRA -->
+        <section class="dia"
+                 id="terca"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 2])}">
 
             <h1 class="titulo-dia">Terça-feira</h1>
 
             <div class="row g-4">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 2}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/file.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Filé ao molho">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">Filé ao Molho</h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Filé mignon ao molho madeira com champignons.
-                            Acompanha purê cremoso e massa.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 74,90</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -140,58 +142,47 @@
                         </a>
 
                     </article>
-                </div>
 
-                <div class="col-md-6">
-                    <article class="prato">
-
-                        <img th:src="@{/img/cordeiro.png}"
-                             class="imagem-prato"
-                             alt="Cordeiro ao vinho tinto">
-
-                        <h2 class="nome-prato">Cordeiro ao Vinho Tinto</h2>
-
-                        <p class="descricao">
-                            Cordeiro braseado servido com mousseline
-                            de mandioca e crispy de couve-manteiga.
-                        </p>
-
-                        <p class="preco">R$ 118,00</p>
-
-                        <a th:href="@{/pedido}" class="btn btn-pedir">
-                            <i class="bi bi-cart-plus"></i>
-                            Pedir agora
-                        </a>
-
-                    </article>
                 </div>
 
             </div>
 
         </section>
 
-        <!-- QUARTA -->
-        <section class="dia" id="quarta">
+
+        <!-- QUARTA-FEIRA -->
+        <section class="dia"
+                 id="quarta"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 3])}">
 
             <h1 class="titulo-dia">Quarta-feira</h1>
 
             <div class="row g-4">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 3}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/frangorecheado.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Frango recheado">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">Frango Recheado</h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Peito de frango recheado com queijo artesanal
-                            e ervas finas, acompanhado de polenta cremosa.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 82,00</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -199,58 +190,47 @@
                         </a>
 
                     </article>
-                </div>
 
-                <div class="col-md-6">
-                    <article class="prato">
-
-                        <img th:src="@{/img/lombo.png}"
-                             class="imagem-prato"
-                             alt="Lombo de ervas e limão">
-
-                        <h2 class="nome-prato">Lombo de Ervas e Limão</h2>
-
-                        <p class="descricao">
-                            Lombo grelhado com ervas e limão,
-                            acompanhado de risoto cremoso e aspargos.
-                        </p>
-
-                        <p class="preco">R$ 98,00</p>
-
-                        <a th:href="@{/pedido}" class="btn btn-pedir">
-                            <i class="bi bi-cart-plus"></i>
-                            Pedir agora
-                        </a>
-
-                    </article>
                 </div>
 
             </div>
 
         </section>
 
-        <!-- QUINTA -->
-        <section class="dia" id="quinta">
+
+        <!-- QUINTA-FEIRA -->
+        <section class="dia"
+                 id="quinta"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 4])}">
 
             <h1 class="titulo-dia">Quinta-feira</h1>
 
             <div class="row g-4">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 4}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/ancho.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Ancho ao molho">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">Ancho ao Molho</h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Corte Angus preparado com molho especial,
-                            queijos e farofa de pão de queijo.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 134,20</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -258,58 +238,47 @@
                         </a>
 
                     </article>
-                </div>
 
-                <div class="col-md-6">
-                    <article class="prato">
-
-                        <img th:src="@{/img/nhoque.png}"
-                             class="imagem-prato"
-                             alt="Nhoque de costela">
-
-                        <h2 class="nome-prato">Nhoque de Costela</h2>
-
-                        <p class="descricao">
-                            Nhoque artesanal de batata-baroa,
-                            costela bovina braseada e lascas de queijo.
-                        </p>
-
-                        <p class="preco">R$ 89,00</p>
-
-                        <a th:href="@{/pedido}" class="btn btn-pedir">
-                            <i class="bi bi-cart-plus"></i>
-                            Pedir agora
-                        </a>
-
-                    </article>
                 </div>
 
             </div>
 
         </section>
 
-        <!-- SEXTA -->
-        <section class="dia" id="sexta">
+
+        <!-- SEXTA-FEIRA -->
+        <section class="dia"
+                 id="sexta"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 5])}">
 
             <h1 class="titulo-dia">Sexta-feira</h1>
 
             <div class="row g-4">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 5}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/lasanha.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Lasanha à bolonhesa">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">Lasanha à Bolonhesa</h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Massa artesanal recheada com molho de carne,
-                            queijo derretido e manjericão.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 75,00</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -317,58 +286,47 @@
                         </a>
 
                     </article>
-                </div>
 
-                <div class="col-md-6">
-                    <article class="prato">
-
-                        <img th:src="@{/img/fileminhon.png}"
-                             class="imagem-prato"
-                             alt="Filé mignon ao molho">
-
-                        <h2 class="nome-prato">Filé Mignon ao Molho</h2>
-
-                        <p class="descricao">
-                            Filé bovino ao molho de vinho tinto,
-                            servido com batatas, cogumelos e aspargos.
-                        </p>
-
-                        <p class="preco">R$ 112,00</p>
-
-                        <a th:href="@{/pedido}" class="btn btn-pedir">
-                            <i class="bi bi-cart-plus"></i>
-                            Pedir agora
-                        </a>
-
-                    </article>
                 </div>
 
             </div>
 
         </section>
 
+
         <!-- SÁBADO -->
-        <section class="dia" id="sabado">
+        <section class="dia"
+                 id="sabado"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 6])}">
 
             <h1 class="titulo-dia">Sábado</h1>
 
             <div class="row g-4">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 6}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/risoto.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Risoto de costela">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">Risoto de Costela</h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Risoto cremoso com costela desfiada,
-                            ervas frescas e toque crocante.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 80,00</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -376,61 +334,47 @@
                         </a>
 
                     </article>
-                </div>
 
-                <div class="col-md-6">
-                    <article class="prato">
-
-                        <img th:src="@{/img/cordeiro.png}"
-                             class="imagem-prato"
-                             alt="Cordeiro com arroz, feijão e legumes">
-
-                        <h2 class="nome-prato">Cordeiro</h2>
-
-                        <p class="descricao">
-                            Cordeiro servido com arroz,
-                            feijão e legumes frescos.
-                        </p>
-
-                        <p class="preco">R$ 75,00</p>
-
-                        <a th:href="@{/pedido}" class="btn btn-pedir">
-                            <i class="bi bi-cart-plus"></i>
-                            Pedir agora
-                        </a>
-
-                    </article>
                 </div>
 
             </div>
 
         </section>
 
+
         <!-- DOMINGO -->
-        <section class="dia" id="domingo">
+        <section class="dia"
+                 id="domingo"
+                 th:if="${!#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO') and diaSemana == 0])}">
 
             <h1 class="titulo-dia">Domingo</h1>
 
             <div class="row g-4 justify-content-center">
 
-                <div class="col-md-6">
+                <div class="col-md-6"
+                     th:each="produto : ${produtos}"
+                     th:if="${produto.categoria != null and produto.categoria.equalsIgnoreCase('PRATO') and produto.diaSemana == 0}">
+
                     <article class="prato">
 
-                        <img th:src="@{/img/costelabovina.png}"
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="${#strings.startsWith(produto.imagem, '/') ? produto.imagem : '/' + produto.imagem}"
                              class="imagem-prato"
-                             alt="Costela bovina com batatas rústicas">
+                             th:alt="${produto.nome}">
 
-                        <h2 class="nome-prato">
-                            Costela Bovina com Batatas Rústicas
-                        </h2>
+                        <img th:unless="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{/img/favicon.png}"
+                             class="imagem-prato"
+                             th:alt="${produto.nome}">
 
-                        <p class="descricao">
-                            Costela bovina assada lentamente,
-                            acompanhada de batatas rústicas
-                            e temperos especiais da casa.
-                        </p>
+                        <h2 class="nome-prato"
+                            th:text="${produto.nome}"></h2>
 
-                        <p class="preco">R$ 79,90</p>
+                        <p class="descricao"
+                           th:text="${produto.descricao}"></p>
+
+                        <p class="preco"
+                           th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></p>
 
                         <a th:href="@{/pedido}" class="btn btn-pedir">
                             <i class="bi bi-cart-plus"></i>
@@ -438,11 +382,25 @@
                         </a>
 
                     </article>
+
                 </div>
 
             </div>
 
         </section>
+
+
+        <!-- MENSAGEM QUANDO NÃO EXISTIREM PRATOS -->
+        <div class="text-center py-5"
+             th:if="${#lists.isEmpty(produtos.?[categoria != null and categoria.equalsIgnoreCase('PRATO')])}">
+
+            <h2>Nenhum prato disponível no momento.</h2>
+
+            <p>
+                Em breve teremos novidades no nosso cardápio!
+            </p>
+
+        </div>
 
     </div>
 
@@ -450,7 +408,6 @@
 
 
 <!-- FOOTER -->
-
 <footer>
 
     <p>📞 (11) 93275-8484</p>
@@ -468,11 +425,9 @@
 
 
 <!-- JAVASCRIPT DO PERFIL -->
-
 <script th:src="@{/js/perfil.js}" defer></script>
 
-<!-- BOOTSTRAP JS -->
-
+<!-- BOOTSTRAP JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

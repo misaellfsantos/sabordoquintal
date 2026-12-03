@@ -289,3 +289,65 @@ footer a:hover {
         font-size: 11px;
     }
 }
+
+/* ================= AJUSTES DOS PRODUTOS DO MYSQL ================= */
+
+/* Garantir que os cards mantenham o mesmo tamanho */
+.prato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Imagem dos produtos cadastrados no painel */
+.imagem-prato {
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Descrição com altura organizada */
+.descricao {
+    overflow-wrap: break-word;
+}
+
+/* Preço sempre visível */
+.preco {
+    margin-top: auto;
+}
+
+/* Botão pedir alinhado */
+.btn-pedir {
+    margin-top: 10px;
+}
+
+/* Mensagem quando não houver produtos */
+.sem-produtos {
+    width: 100%;
+    padding: 25px;
+    margin: 15px auto;
+    text-align: center;
+    background-color: #f4e7cf;
+    color: #2d241e;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+/* Imagem alternativa quando o produto não tiver foto */
+.imagem-sem-foto {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #dfbd8c;
+    font-size: 45px;
+}
+
+/* Ajuste para celular */
+@media (max-width: 768px) {
+
+    .imagem-sem-foto {
+        height: 230px;
+    }
+
+}

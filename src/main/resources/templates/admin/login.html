@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Acesso administrativo do restaurante Sabor do Quintal.">
+
+    <title>Login Administrativo - Sabor do Quintal</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png(v=4)}">
+    <link rel="shortcut icon" type="image/png" th:href="@{/img/favicon.png(v=4)}">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- CSS ADMINISTRATIVO -->
+    <link rel="stylesheet" th:href="@{/css/admin-login.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row justify-content-center align-items-center min-vh-100">
+
+        <div class="col-12 col-md-8 col-lg-5">
+
+            <div class="login-card">
+
+                <div class="text-center mb-4">
+
+                    <img th:src="@{/img/logo.png}"
+                         class="logo"
+                         alt="Logo Sabor do Quintal">
+
+                    <h2>Sabor do Quintal</h2>
+
+                    <p class="subtitulo">
+                        Painel Administrativo
+                    </p>
+
+                    <div class="admin-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+
+                    <h4>Acesso do administrador</h4>
+
+                    <p class="descricao">
+                        Entre com suas credenciais administrativas.
+                    </p>
+
+                </div>
+
+                <div id="mensagemErro"
+                     class="alert alert-danger"
+                     style="display: none;"
+                     role="alert">
+                </div>
+
+                <form id="formAdminLogin">
+
+                    <div class="mb-3">
+
+                        <label for="emailAdmin" class="form-label">
+                            E-mail
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               id="emailAdmin"
+                               placeholder="Digite seu e-mail"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="senhaAdmin" class="form-label">
+                            Senha
+                        </label>
+
+                        <input type="password"
+                               class="form-control"
+                               id="senhaAdmin"
+                               placeholder="Digite sua senha"
+                               autocomplete="current-password"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-entrar w-100"
+                            id="btnEntrar">
+
+                        Entrar no painel
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-4">
+
+                    <a th:href="@{/login}" class="link-voltar">
+                        <i class="bi bi-arrow-left"></i>
+                        Voltar para o login de cliente
+                    </a>
+
+                </div>
+
+            </div>
+
+            <footer class="text-center mt-4">
+
+                <p>
+                    © 2026 Sabor do Quintal.
+                    Todos os direitos reservados.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const formAdminLogin =
+        document.getElementById("formAdminLogin");
+
+    const mensagemErro =
+        document.getElementById("mensagemErro");
+
+    const btnEntrar =
+        document.getElementById("btnEntrar");
+
+    formAdminLogin.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("emailAdmin")
+            .value.trim().toLowerCase();
+
+        const senha = document.getElementById("senhaAdmin").value;
+
+        mensagemErro.style.display = "none";
+        mensagemErro.textContent = "";
+
+        btnEntrar.disabled = true;
+        btnEntrar.textContent = "Verificando acesso...";
+
+        try {
+
+            const resposta = await fetch("/api/auth/admin/login", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    senha: senha
+                })
+
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+
+                mensagemErro.textContent =
+                    dados.mensagem || "Não foi possível realizar o login.";
+
+                mensagemErro.style.display = "block";
+
+                return;
+            }
+
+            // A sessão administrativa é criada pelo servidor.
+            // A autorização não depende do localStorage.
+
+            window.location.href = "/admin";
+
+        } catch (erro) {
+
+            console.error("Erro no login administrativo:", erro);
+
+            mensagemErro.textContent =
+                "Não foi possível conectar ao servidor.";
+
+            mensagemErro.style.display = "block";
+
+        } finally {
+
+            btnEntrar.disabled = false;
+            btnEntrar.textContent = "Entrar no painel";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

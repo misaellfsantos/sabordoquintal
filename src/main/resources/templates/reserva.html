@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -12,7 +11,11 @@
     <meta name="keywords" content="Sabor do Quintal, restaurante, reserva, mesa">
     <meta name="author" content="Luara Pires">
 
-    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
+    <link rel="shortcut icon" type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
 
     <title>Sabor do Quintal - Reserva</title>
 
@@ -569,9 +572,7 @@
 
 <script>
 
-    /* ==================================================
-       CAMPOS DA RESERVA
-       ================================================== */
+    /* CAMPOS DA RESERVA */
 
     const campoData = document.getElementById("data");
     const horario = document.getElementById("horario");
@@ -583,9 +584,7 @@
     const resumo = document.getElementById("resumo");
 
 
-    /* ==================================================
-       PEGAR DADOS DO LOGIN
-       ================================================== */
+    /* PEGAR DADOS DO LOGIN */
 
     function pegarDadosLoginReserva() {
 
@@ -608,52 +607,38 @@
     }
 
 
-    /* ==================================================
-       PREENCHER DADOS DO CLIENTE
-       ================================================== */
+    /* PREENCHER DADOS DO CLIENTE */
 
     const usuarioReserva = pegarDadosLoginReserva();
 
     if (usuarioReserva.nome) {
-
         nome.value = usuarioReserva.nome;
-
     }
 
     if (usuarioReserva.telefone) {
-
-        telefone.value = usuarioReserva.telefone;
-
+        telefone.value = usuarioReserva.telefone.replace(/\D/g, "").substring(0, 11);
     }
 
 
-    /* ==================================================
-       TELEFONE - SOMENTE NÚMEROS
-       ================================================== */
+    /* TELEFONE - SOMENTE NÚMEROS */
 
     telefone.addEventListener("input", function () {
 
-        this.value = this.value.replace(/\D/g, "");
-
-        this.value = this.value.substring(0, 11);
+        this.value = this.value.replace(/\D/g, "").substring(0, 11);
 
         atualizarResumo();
 
     });
 
 
-    /* ==================================================
-       DATA MÍNIMA
-       ================================================== */
+    /* DATA MÍNIMA */
 
     function dataLocalAtual() {
 
         const hoje = new Date();
 
         const ano = hoje.getFullYear();
-
         const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-
         const dia = String(hoje.getDate()).padStart(2, "0");
 
         return ano + "-" + mes + "-" + dia;
@@ -663,41 +648,32 @@
     campoData.min = dataLocalAtual();
 
 
-    /* ==================================================
-       MESAS DISPONÍVEIS
-       ================================================== */
+    /* MESAS DISPONÍVEIS */
 
     const mesas = {
 
         Interno: [
-
             { nome: "Mesa 01", capacidade: 2 },
             { nome: "Mesa 02", capacidade: 3 },
             { nome: "Mesa 03", capacidade: 4 },
             { nome: "Mesa 04", capacidade: 6 }
-
         ],
 
         Externo: [
-
             { nome: "Mesa 05", capacidade: 2 },
             { nome: "Mesa 06", capacidade: 4 },
             { nome: "Mesa 07", capacidade: 6 },
             { nome: "Mesa 08", capacidade: 8 }
-
         ]
 
     };
 
 
-    /* ==================================================
-       ATUALIZAR MESAS
-       ================================================== */
+    /* ATUALIZAR MESAS */
 
     function atualizarMesas() {
 
         const ambienteEscolhido = ambiente.value;
-
         const quantidade = Number(pessoas.value);
 
         mesa.innerHTML = "";
@@ -716,7 +692,6 @@
         const opcaoInicial = document.createElement("option");
 
         opcaoInicial.value = "";
-
         opcaoInicial.textContent = "Escolha a mesa";
 
         mesa.appendChild(opcaoInicial);
@@ -743,9 +718,7 @@
     }
 
 
-    /* ==================================================
-       ATUALIZAR RESUMO
-       ================================================== */
+    /* ATUALIZAR RESUMO */
 
     function atualizarResumo() {
 
@@ -781,26 +754,17 @@
     }
 
 
-    /* ==================================================
-       EVENTOS DOS CAMPOS
-       ================================================== */
+    /* EVENTOS DOS CAMPOS */
 
     ambiente.addEventListener("change", atualizarMesas);
-
     pessoas.addEventListener("change", atualizarMesas);
-
     campoData.addEventListener("change", atualizarResumo);
-
     horario.addEventListener("change", atualizarResumo);
-
     mesa.addEventListener("change", atualizarResumo);
-
     nome.addEventListener("input", atualizarResumo);
 
 
-    /* ==================================================
-       FINALIZAR RESERVA
-       ================================================== */
+    /* FINALIZAR RESERVA */
 
     function finalizarReserva() {
 
@@ -817,7 +781,6 @@
         }
 
         const nomeCliente = nome.value.trim();
-
         const telefoneCliente = telefone.value.replace(/\D/g, "");
 
         telefone.value = telefoneCliente;

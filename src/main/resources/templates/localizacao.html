@@ -19,7 +19,11 @@
     <!-- FAVICON -->
     <link rel="icon"
           type="image/png"
-          th:href="@{/img/favicon.png}">
+          th:href="@{/img/favicon.png(v=4)}">
+
+    <link rel="shortcut icon"
+          type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
 
     <title>Sabor do Quintal - Localização</title>
 
@@ -71,15 +75,11 @@
                 <div class="formulario">
 
                     <h2 class="titulo-formulario">
-
                         <i class="bi bi-geo-alt"></i>
-
                         Encontre nosso restaurante
-
                     </h2>
 
                     <!-- ESTADO -->
-
                     <div class="campo">
 
                         <label for="estado">
@@ -94,9 +94,7 @@
 
                     </div>
 
-
                     <!-- CIDADE -->
-
                     <div class="campo">
 
                         <label for="cidade">
@@ -111,9 +109,7 @@
 
                     </div>
 
-
                     <!-- BAIRRO -->
-
                     <div class="campo">
 
                         <label for="bairro">
@@ -128,9 +124,7 @@
 
                     </div>
 
-
                     <!-- RUA -->
-
                     <div class="campo">
 
                         <label for="rua">
@@ -145,28 +139,22 @@
 
                     </div>
 
-
                     <div id="mensagem"></div>
 
-
                     <!-- BOTÃO -->
-
                     <button
                             type="button"
                             class="btn-continuar"
                             onclick="mostrarMapa()">
 
                         <i class="bi bi-map"></i>
-
                         Encontrar no mapa
 
                     </button>
 
                 </div>
 
-
                 <!-- CONTATO -->
-
                 <div class="contato">
 
                     <p>
@@ -175,11 +163,8 @@
                     </p>
 
                     <p class="telefone">
-
                         <i class="bi bi-telephone"></i>
-
                         (11) 9 3275-8484
-
                     </p>
 
                     <p>
@@ -197,7 +182,6 @@
             <section>
 
                 <!-- MAPA -->
-
                 <div class="mapa">
 
                     <iframe
@@ -209,9 +193,7 @@
 
                 </div>
 
-
                 <!-- DESCRIÇÃO -->
-
                 <div class="descricao">
 
                     <p>
@@ -240,9 +222,7 @@
 
                 </div>
 
-
                 <!-- FOTO -->
-
                 <div class="foto-restaurante">
 
                     <img
@@ -263,27 +243,17 @@
     <footer>
 
         <div>
-
             <i class="bi bi-telephone"></i>
-
             (11) 9 3275-8484
-
         </div>
-
 
         <div class="direitos">
-
             © 2026 Sabor do Quintal - Todos os direitos reservados
-
         </div>
 
-
         <div class="email">
-
             <i class="bi bi-envelope"></i>
-
             sabordoquintal@gmail.com
-
         </div>
 
     </footer>
@@ -322,7 +292,6 @@
         ) {
 
             mensagem.style.display = "block";
-
             mensagem.style.color = "#a00000";
 
             mensagem.textContent =
@@ -336,9 +305,7 @@
         let endereco = "";
 
         if (rua !== "") {
-
             endereco += rua + ", ";
-
         }
 
         endereco +=
@@ -362,7 +329,6 @@
 
 
         mensagem.style.display = "block";
-
         mensagem.style.color = "#155724";
 
         mensagem.textContent =
@@ -372,7 +338,6 @@
         document.querySelector(".mapa").scrollIntoView({
 
             behavior: "smooth",
-
             block: "center"
 
         });
@@ -387,9 +352,7 @@
         input.addEventListener("keydown", function(event) {
 
             if (event.key === "Enter") {
-
                 mostrarMapa();
-
             }
 
         });
@@ -404,6 +367,7 @@
      ================================================== -->
 
 <script th:src="@{/js/perfil.js}" defer></script>
+
 
 <!-- BOOTSTRAP JS -->
 

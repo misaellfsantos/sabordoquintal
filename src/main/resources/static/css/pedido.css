@@ -4,6 +4,7 @@
 main {
     width: 100%;
     padding: 30px 20px;
+    box-sizing: border-box;
 }
 
 .titulo-pedido {
@@ -40,6 +41,7 @@ main {
     background-color: #dfbd8c;
     border-radius: 16px;
     padding: 25px;
+    box-sizing: border-box;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
@@ -51,6 +53,7 @@ main {
 }
 
 .secao-pedido {
+    width: 100%;
     margin-bottom: 30px;
 }
 
@@ -58,18 +61,27 @@ main {
 
 .item-pedido {
     width: 100%;
+    max-width: 100%;
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     gap: 12px;
     margin-bottom: 15px;
     padding: 15px;
+    box-sizing: border-box;
     background-color: rgba(255, 255, 255, 0.28);
     border-radius: 12px;
 }
 
+.item-pedido > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
 .campo-principal {
-    flex: 1;
-    min-width: 230px;
+    flex: 1 1 220px;
+    min-width: 0;
 }
 
 .campo-principal label {
@@ -83,10 +95,12 @@ main {
 
 select {
     width: 100%;
+    max-width: 100%;
     height: 44px;
     padding: 8px 12px;
     border: none;
     border-radius: 9px;
+    box-sizing: border-box;
     background-color: #d96c4c;
     color: white;
     font-size: 14px;
@@ -108,8 +122,9 @@ select option {
 /* ================= OBSERVAÇÃO ================= */
 
 .observacao {
-    flex: 1;
-    min-width: 200px;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .observacao label {
@@ -121,10 +136,12 @@ select option {
 
 .observacao input {
     width: 100%;
+    max-width: 100%;
     height: 44px;
     padding: 8px 12px;
     border: none;
     border-radius: 9px;
+    box-sizing: border-box;
     background-color: white;
     color: #2d241e;
     font-size: 13px;
@@ -138,8 +155,9 @@ select option {
 /* ================= SABOR DO SUCO ================= */
 
 .sabor-suco {
-    flex: 1;
-    min-width: 200px;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .sabor-suco label {
@@ -150,6 +168,7 @@ select option {
 }
 
 .sabor-suco select {
+    width: 100%;
     background-color: #d96c4c;
 }
 
@@ -160,6 +179,7 @@ select option {
     align-items: center;
     gap: 6px;
     height: 44px;
+    flex-shrink: 0;
 }
 
 .quantidade button {
@@ -196,6 +216,7 @@ select option {
     color: white;
     cursor: pointer;
     font-size: 13px;
+    flex-shrink: 0;
 }
 
 .btn-remover:hover {
@@ -221,8 +242,10 @@ select option {
 /* ================= TOTAL ================= */
 
 .total {
+    width: 100%;
     margin-top: 25px;
     padding: 18px;
+    box-sizing: border-box;
     background-color: #f8e9cd;
     border-radius: 12px;
     text-align: right;
@@ -278,6 +301,7 @@ select option {
     max-width: 850px;
     margin: 35px auto;
     padding: 30px;
+    box-sizing: border-box;
     background-color: #dfbd8c;
     border-radius: 16px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
@@ -333,6 +357,7 @@ select option {
     max-width: 700px;
     margin: 30px auto;
     padding: 30px;
+    box-sizing: border-box;
     background-color: #f8e9cd;
     border-radius: 8px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
@@ -381,6 +406,7 @@ footer {
     justify-content: center;
     align-items: center;
     padding: 8px 15px;
+    box-sizing: border-box;
     z-index: 1000;
     box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
     font-size: 13px;
@@ -391,23 +417,105 @@ footer p {
     text-align: center;
 }
 
-/* ================= RESPONSIVO ================= */
+/* ================= MINIATURAS DOS PRODUTOS ================= */
+
+.produto-visual {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 100%;
+    box-sizing: border-box;
+}
+
+.produto-opcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: #f5e9cd;
+}
+
+.produto-opcao img {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.produto-opcao-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.produto-opcao-info strong {
+    display: block;
+    color: #2d241e;
+    font-size: 15px;
+}
+
+.produto-opcao-info small {
+    display: block;
+    margin-top: 4px;
+    color: #5c5147;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.produto-opcao-info .preco-produto {
+    display: block;
+    margin-top: 5px;
+    color: #2d241e;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ================= PRODUTO SEM FOTO ================= */
+
+.produto-sem-foto {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    border-radius: 8px;
+    background-color: #dfbd8c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+/* ================= TABLET ================= */
 
 @media (max-width: 1100px) {
+
     .item-pedido {
-        flex-wrap: wrap;
-        align-items: flex-end;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .campo-principal,
     .observacao,
     .sabor-suco {
         width: 100%;
-        min-width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .quantidade {
+        width: fit-content;
+    }
+
+    .btn-remover {
+        width: fit-content;
     }
 }
 
 @media (max-width: 900px) {
+
     .pedido {
         padding: 20px;
     }
@@ -422,7 +530,10 @@ footer p {
     }
 }
 
+/* ================= CELULAR ================= */
+
 @media (max-width: 600px) {
+
     body {
         padding-bottom: 100px;
     }
@@ -441,15 +552,47 @@ footer p {
     }
 
     .item-pedido {
-        padding: 12px;
+        padding: 10px;
+    }
+
+    .campo-principal,
+    .observacao,
+    .sabor-suco {
+        width: 100%;
+    }
+
+    .observacao input,
+    .campo-principal select,
+    .sabor-suco select {
+        width: 100%;
     }
 
     .quantidade {
-        width: 100%;
+        width: fit-content;
     }
 
     .btn-remover {
         flex: 1;
+    }
+
+    .produto-opcao {
+        gap: 9px;
+        padding: 8px;
+    }
+
+    .produto-opcao img,
+    .produto-sem-foto {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+    }
+
+    .produto-opcao-info strong {
+        font-size: 13px;
+    }
+
+    .produto-opcao-info small {
+        font-size: 12px;
     }
 
     footer {
@@ -460,6 +603,7 @@ footer p {
 /* ================= IMPRESSÃO ================= */
 
 @media print {
+
     header,
     footer,
     #telaPedido,

@@ -3,30 +3,43 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="utf-8">
+
+    <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description"
-          content="Página de pedidos do restaurante Sabor do Quintal. Escolha seus pratos, bebidas, quantidades e observações.">
+          content="Página de pedidos do restaurante Sabor do Quintal.">
 
     <meta name="keywords"
-          content="Sabor do Quintal, restaurante, pedido, cardápio, comida caseira">
+          content="Sabor do Quintal, restaurante, pedidos, pratos e bebidas">
 
     <meta name="author" content="Luara Pires, Misael fonseca">
 
     <title>Sabor do Quintal - Pedido</title>
 
+    <!-- FAVICON -->
+    <link rel="icon"
+          type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
+
+    <link rel="shortcut icon"
+          type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
+
+    <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <!-- BOOTSTRAP ICONS -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
+    <!-- CSS -->
     <link rel="stylesheet" th:href="@{/css/base.css}">
     <link rel="stylesheet" th:href="@{/css/pedido.css}">
     <link rel="stylesheet" th:href="@{/css/perfil.css}">
 
-    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
 </head>
 
 <body>
@@ -34,22 +47,21 @@
 <!-- CABEÇALHO -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<!-- PERFIL DO CLIENTE -->
+<!-- PERFIL -->
 <div th:replace="~{fragments/perfil :: perfil}"></div>
 
-<!-- TELA DO PEDIDO -->
+<!-- ================= TELA DO PEDIDO ================= -->
+
 <main id="telaPedido">
 
     <div class="titulo-pedido">
 
         <h2>Faça seu pedido</h2>
 
-        <p>
-            Escolha seus pratos, bebidas e quantidades
-        </p>
+        <p>Escolha seus pratos, bebidas e quantidades.</p>
 
         <div class="dia-atual">
-            📅 Cardápio disponível hoje:
+            Cardápio disponível hoje:
             <strong id="diaAtual"></strong>
         </div>
 
@@ -58,7 +70,7 @@
     <div class="pedido">
 
         <!-- PRATOS -->
-        <div class="secao-pedido">
+        <section class="secao-pedido">
 
             <h3>🍽️ Escolha seus pratos</h3>
 
@@ -70,10 +82,10 @@
                 + Adicionar outro prato
             </button>
 
-        </div>
+        </section>
 
-        <!-- BEBIDAS OPCIONAIS -->
-        <div class="secao-pedido">
+        <!-- BEBIDAS -->
+        <section class="secao-pedido">
 
             <h3>🥤 Escolha suas bebidas (opcional)</h3>
 
@@ -85,7 +97,7 @@
                 + Adicionar outra bebida
             </button>
 
-        </div>
+        </section>
 
         <!-- TOTAL -->
         <div class="total">
@@ -96,8 +108,7 @@
         <!-- BOTÕES -->
         <div class="botoes-final">
 
-            <a th:href="@{/cardapio}"
-               class="btn btn-voltar">
+            <a th:href="@{/cardapio}" class="btn btn-voltar">
                 VOLTAR
             </a>
 
@@ -113,7 +124,8 @@
 
 </main>
 
-<!-- TELA FINAL -->
+<!-- ================= TELA FINAL ================= -->
+
 <main id="telaFinal">
 
     <div class="tela-final-card">
@@ -121,14 +133,16 @@
         <h2>Pedido realizado!</h2>
 
         <div class="numero-pedido">
-            Pedido
+            Pedido:
             <span id="numeroPedidoFinal"></span>
         </div>
 
         <h3>🍽️ Pratos</h3>
+
         <div id="resumoPratos"></div>
 
         <h3>🥤 Bebidas</h3>
+
         <div id="resumoBebidas"></div>
 
         <div class="resumo-total">
@@ -156,14 +170,15 @@
 
 </main>
 
-<!-- TELA NOTA -->
+<!-- ================= NOTA DO PEDIDO ================= -->
+
 <main id="telaNota">
 
     <div class="nota">
 
         <h2>Sabor do Quintal</h2>
 
-        <p style="text-align:center;">
+        <p class="texto-centralizado">
             Comprovante do pedido
         </p>
 
@@ -176,7 +191,7 @@
 
         <p>
             <strong>Cliente:</strong>
-            <span id="clienteNota">Cliente</span>
+            <span id="clienteNota"></span>
         </p>
 
         <p>
@@ -187,9 +202,11 @@
         <hr>
 
         <h3>Pratos</h3>
+
         <div id="notaPratos"></div>
 
         <h3>Bebidas</h3>
+
         <div id="notaBebidas"></div>
 
         <hr>
@@ -219,152 +236,70 @@
 
 </main>
 
-<!-- RODAPÉ -->
+<!-- ================= RODAPÉ ================= -->
+
 <footer>
 
     <p>
-        📞 (11) 9 3275-8484
-        &nbsp; | &nbsp;
+        📞 (11) 93275-8484
+        |
         ✉️ sabordoquintal@gmail.com
-        &nbsp; | &nbsp;
-        © Direitos autorais
+        |
+        © Sabor do Quintal
     </p>
 
 </footer>
 
-<script>
+<!-- ================= PRODUTOS DO MYSQL ================= -->
 
-    /* =========================
-       CARDÁPIO POR DIA
-    ========================= */
+<script th:inline="javascript">
 
-    const cardapioSemanal = {
+    const todosProdutos = /*[[${produtos}]]*/ [];
 
-        0: [
-            {
-                nome: "Costela Bovina com Batatas Rústicas",
-                preco: 79.90
-            }
-        ],
+    const diaHoje = new Date().getDay();
 
-        1: [
-            {
-                nome: "Feijoada Artesanal",
-                preco: 68.90
-            },
-            {
-                nome: "Frango do Chef",
-                preco: 59.90
-            }
-        ],
-
-        2: [
-            {
-                nome: "Filé ao Molho",
-                preco: 74.90
-            },
-            {
-                nome: "Cordeiro ao Vinho Tinto",
-                preco: 118.00
-            }
-        ],
-
-        3: [
-            {
-                nome: "Frango Recheado",
-                preco: 82.00
-            },
-            {
-                nome: "Lombo de Ervas e Limão",
-                preco: 98.00
-            }
-        ],
-
-        4: [
-            {
-                nome: "Ancho ao Molho",
-                preco: 134.20
-            },
-            {
-                nome: "Nhoque de Costela",
-                preco: 89.00
-            }
-        ],
-
-        5: [
-            {
-                nome: "Lasanha à Bolonhesa",
-                preco: 75.00
-            },
-            {
-                nome: "Filé Mignon ao Molho",
-                preco: 112.00
-            }
-        ],
-
-        6: [
-            {
-                nome: "Risoto de Costela",
-                preco: 80.00
-            },
-            {
-                nome: "Cordeiro",
-                preco: 75.00
-            }
-        ]
-
-    };
-
-    function pratosDoDia() {
-        const dia = new Date().getDay();
-        return cardapioSemanal[dia] || [];
-    }
-
-    function nomeDia() {
-
-        const dias = [
-            "Domingo",
-            "Segunda-feira",
-            "Terça-feira",
-            "Quarta-feira",
-            "Quinta-feira",
-            "Sexta-feira",
-            "Sábado"
-        ];
-
-        return dias[new Date().getDay()];
-    }
-
-    const pratos = pratosDoDia();
-
-
-    /* =========================
-       BEBIDAS
-    ========================= */
-
-    const bebidas = [
-
-        {
-            nome: "Coca-Cola",
-            preco: 7.90
-        },
-
-        {
-            nome: "Suco natural",
-            preco: 5.00
-        },
-
-        {
-            nome: "Água",
-            preco: 4.00
-        }
-
+    const diasSemana = [
+        "Domingo",
+        "Segunda-feira",
+        "Terça-feira",
+        "Quarta-feira",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Sábado"
     ];
 
+    const pratos = todosProdutos
+        .filter(produto =>
+            produto.categoria &&
+            produto.categoria.trim().toUpperCase() === "PRATO" &&
+            Number(produto.diaSemana) === diaHoje
+        )
+        .map(produto => ({
+            id: produto.id,
+            nome: produto.nome,
+            descricao: produto.descricao || "",
+            preco: Number(produto.preco),
+            imagem: produto.imagem || ""
+        }));
 
-    /* =========================
-       SABORES DOS SUCOS
-    ========================= */
+    const bebidas = todosProdutos
+        .filter(produto =>
+            produto.categoria &&
+            produto.categoria.trim().toUpperCase() === "BEBIDA"
+        )
+        .map(produto => ({
+            id: produto.id,
+            nome: produto.nome,
+            descricao: produto.descricao || "",
+            preco: Number(produto.preco),
+            imagem: produto.imagem || ""
+        }));
+
+</script>
+
+<!-- ================= JAVASCRIPT DO PEDIDO ================= -->
+
+<script>
 
     const saboresSuco = [
         "Laranja",
@@ -374,39 +309,87 @@
         "Morango"
     ];
 
+    let enviandoPedido = false;
 
-    /* =========================
-       FORMATAÇÃO
-    ========================= */
+
+    /* FORMATAÇÃO DE VALORES */
 
     function formatarDinheiro(valor) {
 
-        return valor.toLocaleString(
-            "pt-BR",
-            {
-                style: "currency",
-                currency: "BRL"
-            }
-        );
+        return Number(valor).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
 
     }
 
 
-    /* =========================
-       OPÇÕES DOS PRATOS
-    ========================= */
+    function escaparTexto(texto) {
 
-    function opcoesPratos() {
+        return String(texto ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
 
-        let html = `
-            <option value="">Selecione o prato</option>
+    }
+
+
+    /* DIA DA SEMANA */
+
+    function nomeDia() {
+
+        return diasSemana[diaHoje];
+
+    }
+
+
+    /* FOTO DO PRODUTO */
+
+    function gerarFoto(produto) {
+
+        if (produto.imagem) {
+
+            return `
+                <img
+                    src="${escaparTexto(produto.imagem)}"
+                    alt="${escaparTexto(produto.nome)}"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='flex';
+                    ">
+
+                <div class="produto-sem-foto" style="display:none;">
+                    🍽️
+                </div>
+            `;
+
+        }
+
+        return `
+            <div class="produto-sem-foto">
+                🍽️
+            </div>
         `;
 
-        pratos.forEach((prato, index) => {
+    }
+
+
+    /* OPÇÕES DOS PRODUTOS */
+
+    function opcoesProdutos(lista, tipo) {
+
+        let html = `
+            <option value="">Selecione ${tipo}</option>
+        `;
+
+        lista.forEach((produto, index) => {
 
             html += `
                 <option value="${index}">
-                    ${prato.nome} - ${formatarDinheiro(prato.preco)}
+                    ${escaparTexto(produto.nome)}
+                    - ${formatarDinheiro(produto.preco)}
                 </option>
             `;
 
@@ -417,34 +400,7 @@
     }
 
 
-    /* =========================
-       OPÇÕES DAS BEBIDAS
-    ========================= */
-
-    function opcoesBebidas() {
-
-        let html = `
-            <option value="">Selecione a bebida</option>
-        `;
-
-        bebidas.forEach((bebida, index) => {
-
-            html += `
-                <option value="${index}">
-                    ${bebida.nome} - ${formatarDinheiro(bebida.preco)}
-                </option>
-            `;
-
-        });
-
-        return html;
-
-    }
-
-
-    /* =========================
-       OPÇÕES DOS SABORES
-    ========================= */
+    /* OPÇÕES DOS SABORES */
 
     function opcoesSabores() {
 
@@ -455,8 +411,8 @@
         saboresSuco.forEach(sabor => {
 
             html += `
-                <option value="${sabor}">
-                    ${sabor}
+                <option value="${escaparTexto(sabor)}">
+                    ${escaparTexto(sabor)}
                 </option>
             `;
 
@@ -467,11 +423,64 @@
     }
 
 
-    /* =========================
-       ADICIONAR PRATO
-    ========================= */
+    /* ATUALIZAR FOTO E DESCRIÇÃO */
+
+    function atualizarMiniatura(select, lista) {
+
+        const item = select.closest(".item-pedido");
+
+        const visual = item.querySelector(".produto-visual");
+
+        const produto = select.value === ""
+            ? null
+            : lista[Number(select.value)];
+
+        if (!produto) {
+
+            visual.innerHTML = "";
+
+            calcularTotal();
+
+            return;
+
+        }
+
+        visual.innerHTML = `
+            ${gerarFoto(produto)}
+
+            <div class="produto-opcao-info">
+
+                <strong>
+                    ${escaparTexto(produto.nome)}
+                </strong>
+
+                <small>
+                    ${escaparTexto(produto.descricao)}
+                </small>
+
+                <span class="preco-produto">
+                    ${formatarDinheiro(produto.preco)}
+                </span>
+
+            </div>
+        `;
+
+        calcularTotal();
+
+    }
+
+
+    /* ADICIONAR PRATO */
 
     function adicionarPrato() {
+
+        if (pratos.length === 0) {
+
+            alert("Não existem pratos disponíveis hoje.");
+
+            return;
+
+        }
 
         const lista = document.getElementById("listaPratos");
 
@@ -486,19 +495,19 @@
                 <label>Prato</label>
 
                 <select class="select-prato"
-                        onchange="calcularTotal()">
+                        onchange="atualizarMiniatura(this, pratos)">
 
-                    ${opcoesPratos()}
+                    ${opcoesProdutos(pratos, "o prato")}
 
                 </select>
 
             </div>
 
+            <div class="produto-visual produto-opcao"></div>
+
             <div class="observacao">
 
-                <label>
-                    Retirar ingredientes / observações
-                </label>
+                <label>Observações</label>
 
                 <input type="text"
                        class="campo-observacao"
@@ -539,11 +548,17 @@
     }
 
 
-    /* =========================
-       ADICIONAR BEBIDA
-    ========================= */
+    /* ADICIONAR BEBIDA */
 
     function adicionarBebida() {
+
+        if (bebidas.length === 0) {
+
+            alert("Não existem bebidas disponíveis.");
+
+            return;
+
+        }
 
         const lista = document.getElementById("listaBebidas");
 
@@ -558,13 +573,18 @@
                 <label>Bebida</label>
 
                 <select class="select-bebida"
-                        onchange="verificarSuco(this)">
+                        onchange="
+                            atualizarMiniatura(this, bebidas);
+                            verificarSuco(this);
+                        ">
 
-                    ${opcoesBebidas()}
+                    ${opcoesProdutos(bebidas, "a bebida")}
 
                 </select>
 
             </div>
+
+            <div class="produto-visual produto-opcao"></div>
 
             <div class="sabor-suco" style="display:none;">
 
@@ -581,9 +601,7 @@
 
             <div class="observacao">
 
-                <label>
-                    Retirar ingredientes / observações
-                </label>
+                <label>Observações</label>
 
                 <input type="text"
                        class="campo-observacao"
@@ -624,9 +642,7 @@
     }
 
 
-    /* =========================
-       VERIFICAR SUCO
-    ========================= */
+    /* VERIFICAR SE É SUCO */
 
     function verificarSuco(select) {
 
@@ -636,9 +652,11 @@
 
         const selectSabor = item.querySelector(".select-sabor");
 
-        const bebida = bebidas[parseInt(select.value)];
+        const bebida = select.value === ""
+            ? null
+            : bebidas[Number(select.value)];
 
-        if (bebida && bebida.nome === "Suco natural") {
+        if (bebida && bebida.nome.toLowerCase().includes("suco")) {
 
             campoSabor.style.display = "block";
 
@@ -655,9 +673,7 @@
     }
 
 
-    /* =========================
-       ALTERAR QUANTIDADE
-    ========================= */
+    /* ALTERAR QUANTIDADE */
 
     function alterarQuantidadeItem(botao, valor) {
 
@@ -678,9 +694,7 @@
     }
 
 
-    /* =========================
-       REMOVER ITEM
-    ========================= */
+    /* REMOVER ITEM */
 
     function removerItem(botao) {
 
@@ -688,7 +702,8 @@
 
         const lista = item.parentElement;
 
-        const quantidadeItens = lista.querySelectorAll(".item-pedido").length;
+        const quantidadeItens =
+            lista.querySelectorAll(".item-pedido").length;
 
         if (quantidadeItens > 1) {
 
@@ -698,23 +713,31 @@
 
             const select = item.querySelector("select");
 
-            const quantidade = item.querySelector(".quantidade span");
+            const quantidade =
+                item.querySelector(".quantidade span");
 
-            const observacao = item.querySelector(".campo-observacao");
+            const observacao =
+                item.querySelector(".campo-observacao");
 
             select.value = "";
 
             quantidade.textContent = "1";
 
-            if (observacao) observacao.value = "";
+            observacao.value = "";
+
+            item.querySelector(".produto-visual").innerHTML = "";
 
             const campoSabor = item.querySelector(".sabor-suco");
 
             const selectSabor = item.querySelector(".select-sabor");
 
-            if (campoSabor) campoSabor.style.display = "none";
+            if (campoSabor) {
+                campoSabor.style.display = "none";
+            }
 
-            if (selectSabor) selectSabor.value = "";
+            if (selectSabor) {
+                selectSabor.value = "";
+            }
 
         }
 
@@ -723,9 +746,7 @@
     }
 
 
-    /* =========================
-       PEGAR ITENS
-    ========================= */
+    /* PEGAR ITENS SELECIONADOS */
 
     function pegarItens(classeSelect, listaProdutos) {
 
@@ -741,11 +762,12 @@
                     item.querySelector(".quantidade span").textContent
                 );
 
-                const produto = listaProdutos[parseInt(select.value)];
+                const produto = listaProdutos[Number(select.value)];
 
                 if (!produto) return;
 
-                const campoObservacao = item.querySelector(".campo-observacao");
+                const campoObservacao =
+                    item.querySelector(".campo-observacao");
 
                 const observacao = campoObservacao
                     ? campoObservacao.value.trim()
@@ -753,17 +775,23 @@
 
                 let sabor = "";
 
-                if (produto.nome === "Suco natural") {
+                if (produto.nome.toLowerCase().includes("suco")) {
 
-                    const selectSabor = item.querySelector(".select-sabor");
+                    const selectSabor =
+                        item.querySelector(".select-sabor");
 
-                    sabor = selectSabor ? selectSabor.value : "";
+                    sabor = selectSabor
+                        ? selectSabor.value
+                        : "";
 
                 }
 
                 itens.push({
 
+                    idProduto: produto.id,
                     nome: produto.nome,
+                    descricao: produto.descricao,
+                    imagem: produto.imagem,
                     preco: produto.preco,
                     quantidade: quantidade,
                     subtotal: produto.preco * quantidade,
@@ -781,21 +809,25 @@
     }
 
 
-    /* =========================
-       CALCULAR TOTAL
-    ========================= */
+    /* CALCULAR TOTAL */
 
     function calcularTotal() {
 
-        const listaPratos = pegarItens(".select-prato", pratos);
+        const listaPratos =
+            pegarItens(".select-prato", pratos);
 
-        const listaBebidas = pegarItens(".select-bebida", bebidas);
+        const listaBebidas =
+            pegarItens(".select-bebida", bebidas);
 
         let total = 0;
 
-        listaPratos.forEach(item => total += item.subtotal);
+        listaPratos.forEach(item => {
+            total += item.subtotal;
+        });
 
-        listaBebidas.forEach(item => total += item.subtotal);
+        listaBebidas.forEach(item => {
+            total += item.subtotal;
+        });
 
         document.getElementById("total").textContent =
             formatarDinheiro(total);
@@ -803,25 +835,7 @@
     }
 
 
-    /* =========================
-       ESCAPAR TEXTO
-    ========================= */
-
-    function escaparTexto(texto) {
-
-        return String(texto)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-
-    }
-
-
-    /* =========================
-       NÚMERO DO PEDIDO
-    ========================= */
+    /* GERAR NÚMERO DO PEDIDO */
 
     function gerarNumeroPedido() {
 
@@ -831,25 +845,29 @@
 
         numero++;
 
-        localStorage.setItem("numeroPedidoSaborQuintal", numero);
+        localStorage.setItem(
+            "numeroPedidoSaborQuintal",
+            numero
+        );
 
         return "#" + String(numero).padStart(6, "0");
 
     }
 
 
-    /* =========================
-       CONTINUAR
-    ========================= */
+    /* CONTINUAR PEDIDO */
 
     async function continuar() {
 
-        const listaPratos = pegarItens(".select-prato", pratos);
+        if (enviandoPedido) {
+            return;
+        }
 
-        const listaBebidas = pegarItens(".select-bebida", bebidas);
+        const listaPratos =
+            pegarItens(".select-prato", pratos);
 
-        // Pelo menos um prato é obrigatório.
-        // Bebidas são opcionais.
+        const listaBebidas =
+            pegarItens(".select-bebida", bebidas);
 
         if (listaPratos.length === 0) {
 
@@ -859,10 +877,10 @@
 
         }
 
-        // Só exige sabor quando o cliente escolhe suco natural.
-
         const sucoSemSabor = listaBebidas.some(
-            bebida => bebida.nome === "Suco natural" && bebida.sabor === ""
+            bebida =>
+                bebida.nome.toLowerCase().includes("suco") &&
+                bebida.sabor === ""
         );
 
         if (sucoSemSabor) {
@@ -872,8 +890,6 @@
             return;
 
         }
-
-        // Verifica se o cliente está conectado.
 
         if (localStorage.getItem("usuarioLogado") !== "true") {
 
@@ -885,11 +901,14 @@
 
         }
 
-        const nome = localStorage.getItem("nomeUsuario") || "";
+        const nome =
+            localStorage.getItem("nomeUsuario") || "";
 
-        const email = localStorage.getItem("emailUsuario") || "";
+        const email =
+            localStorage.getItem("emailUsuario") || "";
 
-        const telefone = localStorage.getItem("telefoneUsuario") || "";
+        const telefone =
+            localStorage.getItem("telefoneUsuario") || "";
 
         if (!nome.trim() || !email.trim()) {
 
@@ -901,12 +920,6 @@
 
         }
 
-        const totalCalculado =
-            listaPratos.reduce((soma, item) => soma + item.subtotal, 0) +
-            listaBebidas.reduce((soma, item) => soma + item.subtotal, 0);
-
-        // Dados enviados ao backend.
-
         const dadosPedido = {
 
             nome: nome,
@@ -915,8 +928,7 @@
 
             pratos: listaPratos.map(item => ({
 
-                nome: item.nome,
-                preco: Number(item.preco),
+                idProduto: item.idProduto,
                 quantidade: Number(item.quantidade),
                 observacao: item.observacao || "",
                 sabor: item.sabor || ""
@@ -925,8 +937,7 @@
 
             bebidas: listaBebidas.map(item => ({
 
-                nome: item.nome,
-                preco: Number(item.preco),
+                idProduto: item.idProduto,
                 quantidade: Number(item.quantidade),
                 observacao: item.observacao || "",
                 sabor: item.sabor || ""
@@ -938,6 +949,8 @@
         const botaoContinuar = document.querySelector(
             "#telaPedido .btn-continuar"
         );
+
+        enviandoPedido = true;
 
         if (botaoContinuar) {
 
@@ -954,10 +967,8 @@
                 method: "POST",
 
                 headers: {
-
                     "Content-Type": "application/json",
                     "Accept": "application/json"
-
                 },
 
                 body: JSON.stringify(dadosPedido)
@@ -990,20 +1001,17 @@
                     resultado.detail ||
                     resultado.message ||
                     resultado.mensagem ||
-                    "Não foi possível salvar o pedido. Verifique o servidor."
+                    "Não foi possível salvar o pedido."
                 );
 
             }
 
-            // Gera o número depois da confirmação do servidor.
-
             const numeroPedido = gerarNumeroPedido();
 
-            const totalFinal = Number(
-                resultado.total ?? totalCalculado
-            );
+            const totalFinal =
+                Number(resultado.total);
 
-            const pedido = {
+            const pedidoSalvo = {
 
                 idBanco: resultado.id,
                 numeroPedido: numeroPedido,
@@ -1017,38 +1025,50 @@
 
             localStorage.setItem(
                 "pedidoSaborQuintal",
-                JSON.stringify(pedido)
+                JSON.stringify(pedidoSalvo)
             );
 
-            document.getElementById("numeroPedidoFinal").textContent =
-                numeroPedido;
+            document.getElementById(
+                "numeroPedidoFinal"
+            ).textContent = numeroPedido;
 
-            document.getElementById("resumoPratos").innerHTML =
-                gerarResumo(listaPratos);
+            document.getElementById(
+                "resumoPratos"
+            ).innerHTML = gerarResumo(listaPratos);
 
-            // Se não houver bebidas, mostra uma mensagem no resumo.
+            document.getElementById(
+                "resumoBebidas"
+            ).innerHTML = listaBebidas.length > 0
+                ? gerarResumo(listaBebidas)
+                : "<p>Nenhuma bebida selecionada.</p>";
 
-            document.getElementById("resumoBebidas").innerHTML =
-                listaBebidas.length > 0
-                    ? gerarResumo(listaBebidas)
-                    : "<p>Nenhuma bebida selecionada.</p>";
+            document.getElementById(
+                "totalFinal"
+            ).textContent = formatarDinheiro(totalFinal);
 
-            document.getElementById("totalFinal").textContent =
-                formatarDinheiro(totalFinal);
+            document.getElementById(
+                "telaPedido"
+            ).style.display = "none";
 
-            document.getElementById("telaPedido").style.display = "none";
+            document.getElementById(
+                "telaNota"
+            ).style.display = "none";
 
-            document.getElementById("telaNota").style.display = "none";
-
-            document.getElementById("telaFinal").style.display = "block";
+            document.getElementById(
+                "telaFinal"
+            ).style.display = "block";
 
         } catch (erro) {
 
             console.error("Erro ao enviar pedido:", erro);
 
-            alert("Não foi possível enviar seu pedido. " + erro.message);
+            alert(
+                "Não foi possível enviar seu pedido. " + erro.message
+            );
 
         } finally {
+
+            enviandoPedido = false;
 
             if (botaoContinuar) {
 
@@ -1063,9 +1083,7 @@
     }
 
 
-    /* =========================
-       RESUMO
-    ========================= */
+    /* GERAR RESUMO */
 
     function gerarResumo(itens) {
 
@@ -1081,33 +1099,24 @@
                         ${escaparTexto(item.nome)}
                     </strong>
 
-                    ${
-                        item.sabor
-                            ? `
-                                <span class="sabor-resumo">
-                                    🥤 Sabor:
-                                    <strong>${escaparTexto(item.sabor)}</strong>
-                                </span>
-                              `
-                            : ""
-                    }
-
                     <br>
 
                     Quantidade: ${item.quantidade}
 
                     <br>
 
-                    Subtotal: ${formatarDinheiro(item.subtotal)}
+                    Subtotal:
+                    ${formatarDinheiro(item.subtotal)}
+
+                    ${
+                        item.sabor
+                            ? `<p>🥤 Sabor: ${escaparTexto(item.sabor)}</p>`
+                            : ""
+                    }
 
                     ${
                         item.observacao
-                            ? `
-                                <span class="observacao-resumo">
-                                    📝 Observação:
-                                    ${escaparTexto(item.observacao)}
-                                </span>
-                              `
+                            ? `<p>📝 Observação: ${escaparTexto(item.observacao)}</p>`
                             : ""
                     }
 
@@ -1122,26 +1131,28 @@
     }
 
 
-    /* =========================
-       VOLTAR PARA O PEDIDO
-    ========================= */
+    /* VOLTAR AO PEDIDO */
 
     function voltarPedido() {
 
-        document.getElementById("telaFinal").style.display = "none";
+        document.getElementById(
+            "telaFinal"
+        ).style.display = "none";
 
-        document.getElementById("telaPedido").style.display = "block";
+        document.getElementById(
+            "telaPedido"
+        ).style.display = "block";
 
     }
 
 
-    /* =========================
-       MOSTRAR NOTA
-    ========================= */
+    /* MOSTRAR NOTA */
 
     function mostrarNota() {
 
-        const dados = localStorage.getItem("pedidoSaborQuintal");
+        const dados = localStorage.getItem(
+            "pedidoSaborQuintal"
+        );
 
         if (!dados) {
 
@@ -1153,38 +1164,48 @@
 
         const pedido = JSON.parse(dados);
 
-        document.getElementById("clienteNota").textContent =
+        document.getElementById(
+            "clienteNota"
+        ).textContent =
             pedido.nomeCliente ||
             localStorage.getItem("nomeUsuario") ||
             "Cliente";
 
-        document.getElementById("numeroNota").textContent =
-            pedido.numeroPedido;
+        document.getElementById(
+            "numeroNota"
+        ).textContent = pedido.numeroPedido;
 
-        document.getElementById("dataNota").textContent =
-            new Date().toLocaleString("pt-BR");
+        document.getElementById(
+            "dataNota"
+        ).textContent = new Date().toLocaleString("pt-BR");
 
-        document.getElementById("notaPratos").innerHTML =
-            gerarNotaItens(pedido.pratos);
+        document.getElementById(
+            "notaPratos"
+        ).innerHTML = gerarNotaItens(pedido.pratos);
 
-        document.getElementById("notaBebidas").innerHTML =
+        document.getElementById(
+            "notaBebidas"
+        ).innerHTML =
             pedido.bebidas && pedido.bebidas.length > 0
                 ? gerarNotaItens(pedido.bebidas)
                 : "<p>Nenhuma bebida selecionada.</p>";
 
-        document.getElementById("totalNota").textContent =
-            formatarDinheiro(pedido.total);
+        document.getElementById(
+            "totalNota"
+        ).textContent = formatarDinheiro(pedido.total);
 
-        document.getElementById("telaFinal").style.display = "none";
+        document.getElementById(
+            "telaFinal"
+        ).style.display = "none";
 
-        document.getElementById("telaNota").style.display = "block";
+        document.getElementById(
+            "telaNota"
+        ).style.display = "block";
 
     }
 
 
-    /* =========================
-       ITENS DA NOTA
-    ========================= */
+    /* ITENS DA NOTA */
 
     function gerarNotaItens(itens) {
 
@@ -1210,23 +1231,13 @@
 
                 ${
                     item.sabor
-                        ? `
-                            <div class="sabor-nota">
-                                🥤 <strong>Sabor:</strong>
-                                ${escaparTexto(item.sabor)}
-                            </div>
-                          `
+                        ? `<div>🥤 <strong>Sabor:</strong> ${escaparTexto(item.sabor)}</div>`
                         : ""
                 }
 
                 ${
                     item.observacao
-                        ? `
-                            <p class="observacao-nota">
-                                📝 <strong>Observação:</strong>
-                                ${escaparTexto(item.observacao)}
-                            </p>
-                          `
+                        ? `<p>📝 <strong>Observação:</strong> ${escaparTexto(item.observacao)}</p>`
                         : ""
                 }
 
@@ -1239,22 +1250,22 @@
     }
 
 
-    /* =========================
-       VOLTAR DA NOTA
-    ========================= */
+    /* VOLTAR DA NOTA */
 
     function voltarFinal() {
 
-        document.getElementById("telaNota").style.display = "none";
+        document.getElementById(
+            "telaNota"
+        ).style.display = "none";
 
-        document.getElementById("telaFinal").style.display = "block";
+        document.getElementById(
+            "telaFinal"
+        ).style.display = "block";
 
     }
 
 
-    /* =========================
-       IMPRIMIR
-    ========================= */
+    /* IMPRIMIR NOTA */
 
     function imprimirNota() {
 
@@ -1263,24 +1274,49 @@
     }
 
 
-    /* =========================
-       INICIALIZAÇÃO
-    ========================= */
+    /* INICIALIZAÇÃO */
 
-    document.getElementById("diaAtual").textContent = nomeDia();
+    document.addEventListener("DOMContentLoaded", function () {
 
-    adicionarPrato();
+        document.getElementById("diaAtual").textContent = nomeDia();
 
-    adicionarBebida();
+        if (pratos.length > 0) {
 
-    calcularTotal();
+            adicionarPrato();
+
+        } else {
+
+            document.getElementById(
+                "listaPratos"
+            ).innerHTML =
+                "<p>Não há pratos cadastrados para hoje.</p>";
+
+        }
+
+        if (bebidas.length > 0) {
+
+            adicionarBebida();
+
+        } else {
+
+            document.getElementById(
+                "listaBebidas"
+            ).innerHTML =
+                "<p>Nenhuma bebida disponível no momento.</p>";
+
+        }
+
+        calcularTotal();
+
+    });
 
 </script>
 
-<!-- JavaScript do perfil -->
+
+<!-- JAVASCRIPT DO PERFIL -->
 <script th:src="@{/js/perfil.js}" defer></script>
 
-<!-- Bootstrap JS -->
+<!-- BOOTSTRAP JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

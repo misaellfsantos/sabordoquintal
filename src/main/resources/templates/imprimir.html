@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
 
@@ -7,466 +7,457 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon"
-          th:href="@{/img/favicon.png}"
-          type="image/x-icon">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
+
+    <link rel="shortcut icon" type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
 
     <meta name="author" content="Misael fonseca">
 
-    <title>
-        Nota - Sabor do Quintal
-    </title>
-    <link rel="stylesheet" th:href="@{/css/imprimir.css}">
+    <title>Nota - Sabor do Quintal</title>
 
+    <link rel="stylesheet" th:href="@{/css/imprimir.css}">
 
 </head>
 
-
 <body>
 
-
 <!-- ================= HEADER ================= -->
-    <div th:replace="~{fragments/menu :: menu}"></div>
+
+<div th:replace="~{fragments/menu :: menu}"></div>
 
 
-    <!-- =========================
-         NOTA
-    ========================= -->
+<!-- =========================
+     NOTA
+========================= -->
 
-    <main>
+<main>
 
-        <div>
+    <div>
 
+        <div class="nota">
 
-            <div class="nota">
+            <!-- TÍTULO -->
 
+            <div class="titulo">
 
-                <!-- TÍTULO -->
+                <h2>
+                    Nota do Pedido
+                </h2>
 
-                <div class="titulo">
+                <p>
+                    Comprovante de compra
+                </p>
 
-                    <h2>
-                        Nota do Pedido
-                    </h2>
-
-                    <p>
-                        Comprovante de compra
-                    </p>
-
-                </div>
+            </div>
 
 
-                <hr class="linha">
+            <hr class="linha">
 
 
-                <!-- =========================
-                     DADOS
-                ========================= -->
+            <!-- =========================
+                 DADOS
+            ========================= -->
 
-                <div class="dados">
+            <div class="dados">
 
-                    <p>
+                <p>
 
                         <span>
                             Número do pedido:
                         </span>
 
-                        <strong id="numeroPedido">
-                            #000125
-                        </strong>
+                    <strong id="numeroPedido">
+                        #000125
+                    </strong>
 
-                    </p>
+                </p>
 
 
-                    <p>
+                <p>
 
                         <span>
                             Data:
                         </span>
 
-                        <strong id="dataPedido">
-                        </strong>
+                    <strong id="dataPedido">
+                    </strong>
 
-                    </p>
+                </p>
 
 
-                    <p>
+                <p>
 
                         <span>
                             Cliente:
                         </span>
 
-                        <strong>
-                            Cliente
-                        </strong>
+                    <strong id="nomeCliente">
+                        Cliente
+                    </strong>
 
-                    </p>
+                </p>
 
-                </div>
-
-
-                <hr class="linha">
+            </div>
 
 
-                <!-- =========================
-                     PRATO
-                ========================= -->
+            <hr class="linha">
 
-                <div class="produto">
 
-                    <div class="produto-nome">
+            <!-- =========================
+                 PRATO
+            ========================= -->
+
+            <div class="produto">
+
+                <div class="produto-nome">
 
                         <span id="nomePrato">
                             Prato
                         </span>
 
-                        x
+                    x
 
-                        <span id="quantidadePrato">
+                    <span id="quantidadePrato">
                             0
                         </span>
 
-                    </div>
+                </div>
 
 
-                    <div
-                        class="produto-descricao"
-                        id="descricaoPrato">
+                <div class="produto-descricao"
+                     id="descricaoPrato">
 
-                        Nenhum prato selecionado.
-
-                    </div>
-
-
-                    <div
-                        class="produto-preco"
-                        id="precoPrato">
-
-                        R$ 0,00
-
-                    </div>
+                    Nenhum prato selecionado.
 
                 </div>
 
 
-                <!-- =========================
-                     BEBIDA
-                ========================= -->
+                <div class="produto-preco"
+                     id="precoPrato">
 
-                <div class="produto">
-
-                    <div class="produto-nome">
-
-                        <span id="nomeBebida">
-                            Bebida
-                        </span>
-
-                        x
-
-                        <span id="quantidadeBebida">
-                            0
-                        </span>
-
-                    </div>
-
-
-                    <div
-                        class="produto-descricao"
-                        id="descricaoBebida">
-
-                        Nenhuma bebida selecionada.
-
-                    </div>
-
-
-                    <div
-                        class="produto-preco"
-                        id="precoBebida">
-
-                        R$ 0,00
-
-                    </div>
+                    R$ 0,00
 
                 </div>
-
-
-                <hr class="linha">
-
-
-                <!-- =========================
-                     TOTAL
-                ========================= -->
-
-                <div class="total">
-
-                    <span>
-                        TOTAL
-                    </span>
-
-                    <span id="totalPedido">
-                        R$ 0,00
-                    </span>
-
-                </div>
-
-
-                <!-- =========================
-                     AGRADECIMENTO
-                ========================= -->
-
-                <div class="agradecimento">
-
-                    Obrigado pela preferência!
-
-                    <br>
-
-                    Sabor do Quintal
-
-                </div>
-
 
             </div>
 
 
             <!-- =========================
-                 BOTÕES
+                 BEBIDA
             ========================= -->
 
-            <div class="botoes">
+            <div class="produto">
+
+                <div class="produto-nome">
+
+                        <span id="nomeBebida">
+                            Bebida
+                        </span>
+
+                    x
+
+                    <span id="quantidadeBebida">
+                            0
+                        </span>
+
+                </div>
 
 
-                <button
-                    type="button"
-                    onclick="voltarPagina()">
+                <div class="produto-descricao"
+                     id="descricaoBebida">
 
-                    ← VOLTAR
+                    Nenhuma bebida selecionada.
 
-                </button>
+                </div>
 
 
-                <button
-                    type="button"
-                    onclick="imprimirNota()">
+                <div class="produto-preco"
+                     id="precoBebida">
 
-                    🖨️ IMPRIMIR NOTA
+                    R$ 0,00
 
-                </button>
-
+                </div>
 
             </div>
 
 
+            <hr class="linha">
+
+
+            <!-- =========================
+                 TOTAL
+            ========================= -->
+
+            <div class="total">
+
+                    <span>
+                        TOTAL
+                    </span>
+
+                <span id="totalPedido">
+                        R$ 0,00
+                    </span>
+
+            </div>
+
+
+            <!-- =========================
+                 AGRADECIMENTO
+            ========================= -->
+
+            <div class="agradecimento">
+
+                Obrigado pela preferência!
+
+                <br>
+
+                Sabor do Quintal
+
+            </div>
+
         </div>
 
-    </main>
+
+        <!-- =========================
+             BOTÕES
+        ========================= -->
+
+        <div class="botoes">
+
+            <button
+                    type="button"
+                    onclick="voltarPagina()">
+
+                ← VOLTAR
+
+            </button>
 
 
-    <!-- =========================
-         RODAPÉ
-    ========================= -->
+            <button
+                    type="button"
+                    onclick="imprimirNota()">
 
-    <footer>
+                🖨️ IMPRIMIR NOTA
 
-        © 2026 Sabor do Quintal -
-        Todos os direitos reservados
+            </button>
 
-    </footer>
+        </div>
 
+    </div>
 
-    <!-- =========================
-         JAVASCRIPT
-    ========================= -->
-
-    <script>
+</main>
 
 
-        /* =========================
-           CARREGAR PEDIDO
-        ========================= */
+<!-- =========================
+     RODAPÉ
+========================= -->
 
-        function carregarPedido() {
+<footer>
 
+    © 2026 Sabor do Quintal -
+    Todos os direitos reservados
 
-            let dados =
-                localStorage.getItem(
-                    "pedidoSaborQuintal"
-                );
-
-
-            /* Se não existir pedido */
-
-            if (!dados) {
-
-                alert(
-                    "Nenhum pedido encontrado."
-                );
-
-                return;
-            }
+</footer>
 
 
-            /* Converte os dados */
+<!-- =========================
+     JAVASCRIPT
+========================= -->
 
-            let pedido =
-                JSON.parse(dados);
+<script>
 
+    /* =========================
+       CARREGAR PEDIDO
+    ========================= */
 
-            /* =========================
-               PRATO
-            ========================= */
+    function carregarPedido() {
 
-            document.getElementById(
-                "nomePrato"
-            ).innerHTML =
-                pedido.prato;
-
-
-            document.getElementById(
-                "quantidadePrato"
-            ).innerHTML =
-                pedido.quantidadePrato;
+        let dados = localStorage.getItem(
+            "pedidoSaborQuintal"
+        );
 
 
-            let totalPrato =
-                pedido.precoPrato *
-                pedido.quantidadePrato;
+        /* Se não existir pedido */
+
+        if (!dados) {
+
+            alert("Nenhum pedido encontrado.");
+
+            return;
+
+        }
 
 
-            document.getElementById(
-                "descricaoPrato"
-            ).innerHTML =
+        /* Converte os dados */
 
-                "Prato escolhido: " +
-                pedido.prato;
+        let pedido;
 
+        try {
 
-            document.getElementById(
-                "precoPrato"
-            ).innerHTML =
+            pedido = JSON.parse(dados);
 
-                "R$ " +
-                totalPrato
-                    .toFixed(2)
-                    .replace(".", ",");
+        } catch (erro) {
 
+            alert("Não foi possível carregar os dados do pedido.");
 
-            /* =========================
-               BEBIDA
-            ========================= */
+            console.error("Erro ao carregar pedido:", erro);
 
-            document.getElementById(
-                "nomeBebida"
-            ).innerHTML =
-                pedido.bebida;
-
-
-            document.getElementById(
-                "quantidadeBebida"
-            ).innerHTML =
-                pedido.quantidadeBebida;
-
-
-            let totalBebida =
-                pedido.precoBebida *
-                pedido.quantidadeBebida;
-
-
-            document.getElementById(
-                "descricaoBebida"
-            ).innerHTML =
-
-                "Bebida escolhida: " +
-                pedido.bebida;
-
-
-            document.getElementById(
-                "precoBebida"
-            ).innerHTML =
-
-                "R$ " +
-                totalBebida
-                    .toFixed(2)
-                    .replace(".", ",");
-
-
-            /* =========================
-               TOTAL
-            ========================= */
-
-            document.getElementById(
-                "totalPedido"
-            ).innerHTML =
-
-                "R$ " +
-                pedido.total
-                    .toFixed(2)
-                    .replace(".", ",");
-
-
-            /* =========================
-               DATA
-            ========================= */
-
-            let data =
-                new Date();
-
-
-            let dia =
-                String(data.getDate())
-                    .padStart(2, "0");
-
-
-            let mes =
-                String(data.getMonth() + 1)
-                    .padStart(2, "0");
-
-
-            let ano =
-                data.getFullYear();
-
-
-            document.getElementById(
-                "dataPedido"
-            ).innerHTML =
-
-                dia + "/" +
-                mes + "/" +
-                ano;
+            return;
 
         }
 
 
         /* =========================
-           IMPRIMIR
+           NÚMERO DO PEDIDO
         ========================= */
 
-        function imprimirNota() {
+        const numeroPedido =
+            localStorage.getItem("numeroPedidoSaborQuintal");
 
-            window.print();
+        if (numeroPedido) {
+
+            document.getElementById("numeroPedido").textContent =
+                "#" + String(numeroPedido).padStart(6, "0");
 
         }
 
 
         /* =========================
-           VOLTAR
+           CLIENTE
         ========================= */
 
-        function voltarPagina() {
-
-            window.history.back();
-
-        }
+        document.getElementById("nomeCliente").textContent =
+            localStorage.getItem("nomeUsuario") || "Cliente";
 
 
         /* =========================
-           EXECUTA AO ABRIR A PÁGINA
+           PRATO
         ========================= */
 
-        window.onload =
-            carregarPedido;
+        document.getElementById("nomePrato").textContent =
+            pedido.prato || "Nenhum prato";
+
+        document.getElementById("quantidadePrato").textContent =
+            pedido.quantidadePrato || 0;
 
 
-    </script>
+        let totalPrato =
+            Number(pedido.precoPrato || 0) *
+            Number(pedido.quantidadePrato || 0);
+
+
+        document.getElementById("descricaoPrato").textContent =
+            pedido.prato
+                ? "Prato escolhido: " + pedido.prato
+                : "Nenhum prato selecionado.";
+
+
+        document.getElementById("precoPrato").textContent =
+            totalPrato.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+
+
+        /* =========================
+           BEBIDA
+        ========================= */
+
+        document.getElementById("nomeBebida").textContent =
+            pedido.bebida || "Nenhuma bebida";
+
+        document.getElementById("quantidadeBebida").textContent =
+            pedido.quantidadeBebida || 0;
+
+
+        let totalBebida =
+            Number(pedido.precoBebida || 0) *
+            Number(pedido.quantidadeBebida || 0);
+
+
+        document.getElementById("descricaoBebida").textContent =
+            pedido.bebida
+                ? "Bebida escolhida: " + pedido.bebida
+                : "Nenhuma bebida selecionada.";
+
+
+        document.getElementById("precoBebida").textContent =
+            totalBebida.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+
+
+        /* =========================
+           TOTAL
+        ========================= */
+
+        const total = Number(
+            pedido.total || totalPrato + totalBebida
+        );
+
+        document.getElementById("totalPedido").textContent =
+            total.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+
+
+        /* =========================
+           DATA
+        ========================= */
+
+        let data = new Date();
+
+        let dia = String(data.getDate()).padStart(2, "0");
+
+        let mes = String(data.getMonth() + 1).padStart(2, "0");
+
+        let ano = data.getFullYear();
+
+
+        document.getElementById("dataPedido").textContent =
+            dia + "/" + mes + "/" + ano;
+
+    }
+
+
+    /* =========================
+       IMPRIMIR
+    ========================= */
+
+    function imprimirNota() {
+
+        window.print();
+
+    }
+
+
+    /* =========================
+       VOLTAR
+    ========================= */
+
+    function voltarPagina() {
+
+        window.history.back();
+
+    }
+
+
+    /* =========================
+       EXECUTA AO ABRIR A PÁGINA
+    ========================= */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        carregarPedido();
+
+    });
+
+</script>
 
 
 </body>

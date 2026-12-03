@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -11,7 +12,11 @@
     <meta name="keywords" content="Sabor do Quintal, restaurante, cardápio">
     <meta name="author" content="Luara Pires">
 
-    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
+    <link rel="shortcut icon" type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
 
     <title>Sabor do Quintal</title>
 
@@ -37,22 +42,17 @@
 
 <div class="site">
 
-    <!-- ================= HEADER ================= -->
-
+    <!-- HEADER -->
     <div th:replace="~{fragments/menu :: menu}"></div>
 
-
-    <!-- ================= MAIN ================= -->
-
+    <!-- MAIN -->
     <main>
 
         <h2 class="titulo-cardapio">
             Confira o cardápio completo
         </h2>
 
-
-        <!-- ================= CARROSSEL ================= -->
-
+        <!-- CARROSSEL -->
         <section class="galeria-cardapio">
 
             <div class="carousel-wrapper">
@@ -97,9 +97,7 @@
 
         </section>
 
-
-        <!-- ================= SOBRE ================= -->
-
+        <!-- SOBRE -->
         <section class="sobre">
 
             <div class="texto-sobre">
@@ -123,9 +121,7 @@
 
         </section>
 
-
-        <!-- ================= PRATOS DO DIA ================= -->
-
+        <!-- PRATOS DO DIA -->
         <section class="pratos">
 
             <div class="container">
@@ -144,9 +140,7 @@
 
     </main>
 
-
-    <!-- ================= FOOTER ================= -->
-
+    <!-- FOOTER -->
     <footer>
 
         <p>
@@ -168,19 +162,13 @@
 
 </div>
 
-
-<!-- ================= FRAGMENTO DO PERFIL ================= -->
-
+<!-- FRAGMENTO DO PERFIL -->
 <div th:replace="~{fragments/perfil :: perfil}"></div>
 
-
-<!-- ================= JAVASCRIPT DA PÁGINA ================= -->
-
+<!-- JAVASCRIPT DA PÁGINA -->
 <script>
 
-    /* ==================================================
-       PRATOS DO DIA
-       ================================================== */
+    /* ================= PRATOS DO DIA ================= */
 
     const pratosDoDia = {
 
@@ -285,7 +273,6 @@
 
     };
 
-
     const nomesDias = [
         "Domingo",
         "Segunda-feira",
@@ -296,10 +283,7 @@
         "Sábado"
     ];
 
-
-    /* ==================================================
-       MOSTRAR PRATOS DO DIA
-       ================================================== */
+    /* ================= MOSTRAR PRATOS DO DIA ================= */
 
     function mostrarPratosDoDia() {
 
@@ -376,17 +360,12 @@
 
     }
 
-
-    /* ==================================================
-       CARROSSEL
-       ================================================== */
+    /* ================= CARROSSEL ================= */
 
     const galeria = document.getElementById("galeria");
-
     const itens = document.querySelectorAll(".item-galeria");
 
     let posicao = 0;
-
 
     function quantidadeVisivel() {
 
@@ -396,7 +375,6 @@
 
         return 4;
     }
-
 
     function moverCarrossel() {
 
@@ -413,7 +391,6 @@
         }
 
         const largura = itens[0].offsetWidth;
-
         const gap = window.innerWidth <= 768 ? 15 : 28;
 
         const deslocamento = posicao * (largura + gap);
@@ -422,10 +399,7 @@
             `translateX(-${deslocamento}px)`;
     }
 
-
-    /* ==================================================
-       CARREGAR PÁGINA INICIAL
-       ================================================== */
+    /* ================= CARREGAR PÁGINA ================= */
 
     document.addEventListener("DOMContentLoaded", function() {
 
@@ -437,10 +411,7 @@
 
     });
 
-
-    /* ==================================================
-       REDIMENSIONAR CARROSSEL
-       ================================================== */
+    /* ================= REDIMENSIONAR CARROSSEL ================= */
 
     window.addEventListener("resize", function() {
 
@@ -454,9 +425,7 @@
 
 </script>
 
-
 <!-- BOOTSTRAP JS -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

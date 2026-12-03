@@ -3,21 +3,32 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Acesse sua conta do Sabor do Quintal.">
+    <meta name="description"
+          content="Acesse sua conta do Sabor do Quintal.">
 
-    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <!-- FAVICON -->
+    <link rel="icon"
+          type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
 
-    <!-- Bootstrap -->
+    <link rel="shortcut icon"
+          type="image/png"
+          th:href="@{/img/favicon.png(v=4)}">
+
+    <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <!-- CSS próprio -->
+    <!-- CSS PRÓPRIO -->
     <link rel="stylesheet" th:href="@{/css/login.css}">
 
     <title>Login - Sabor do Quintal</title>
+
 </head>
 
 <body>
@@ -103,6 +114,7 @@
                     </button>
 
                 </form>
+
 
                 <!-- FORMULÁRIO DE CADASTRO -->
 
@@ -200,6 +212,7 @@
 
                 </form>
 
+
                 <!-- RECUPERAÇÃO DE SENHA -->
 
                 <form id="formRecuperar" style="display: none;">
@@ -243,6 +256,7 @@
 
             </div>
 
+
             <footer class="text-center mt-4">
 
                 <p>
@@ -258,6 +272,11 @@
 
 </div>
 
+
+<!-- ==================================================
+     JAVASCRIPT DOS FORMULÁRIOS
+     ================================================== -->
+
 <script>
 
     // ELEMENTOS DOS FORMULÁRIOS
@@ -266,12 +285,14 @@
     const formCadastro = document.getElementById("formCadastro");
     const formRecuperar = document.getElementById("formRecuperar");
 
+
     // BOTÕES
 
     const btnCriarConta = document.getElementById("btnCriarConta");
     const btnVoltarLogin = document.getElementById("btnVoltarLogin");
     const btnVoltarRecuperar = document.getElementById("btnVoltarRecuperar");
     const linkRecuperar = document.getElementById("linkRecuperar");
+
 
     // MOSTRAR LOGIN
 
@@ -283,6 +304,7 @@
 
     }
 
+
     // MOSTRAR CADASTRO
 
     btnCriarConta.addEventListener("click", function () {
@@ -293,10 +315,12 @@
 
     });
 
+
     // VOLTAR PARA LOGIN
 
     btnVoltarLogin.addEventListener("click", mostrarLogin);
     btnVoltarRecuperar.addEventListener("click", mostrarLogin);
+
 
     // MOSTRAR RECUPERAÇÃO DE SENHA
 
@@ -309,6 +333,7 @@
         formRecuperar.style.display = "block";
 
     });
+
 
     // LOGIN - CONSULTAR BANCO DE DADOS
 
@@ -352,6 +377,7 @@
 
             }
 
+
             // SALVAR DADOS BÁSICOS DO USUÁRIO
 
             localStorage.setItem("usuarioLogado", "true");
@@ -368,6 +394,7 @@
                     telefone: dados.telefone || ""
                 })
             );
+
 
             alert("Login realizado com sucesso!");
 
@@ -387,6 +414,7 @@
         }
 
     });
+
 
     // CADASTRO - SALVAR NO MYSQL
 
@@ -410,6 +438,7 @@
 
         const botao = document.getElementById("btnCadastrar");
 
+
         if (senha.length < 6) {
 
             alert("A senha deve possuir pelo menos 6 caracteres.");
@@ -417,12 +446,14 @@
 
         }
 
+
         if (senha !== confirmarSenha) {
 
             alert("As senhas não são iguais.");
             return;
 
         }
+
 
         botao.disabled = true;
         botao.textContent = "Cadastrando...";
@@ -457,7 +488,9 @@
 
             }
 
+
             alert(dados.mensagem);
+
 
             // LIMPAR FORMULÁRIO E VOLTAR PARA LOGIN
 
@@ -482,6 +515,7 @@
 
     });
 
+
     // RECUPERAÇÃO DE SENHA
 
     formRecuperar.addEventListener("submit", function (event) {
@@ -493,6 +527,7 @@
         );
 
     });
+
 
     // MÁSCARA DE TELEFONE
 
@@ -532,6 +567,9 @@
     });
 
 </script>
+
+
+<!-- BOOTSTRAP JS -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 

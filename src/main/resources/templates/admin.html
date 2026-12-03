@@ -13,7 +13,8 @@
     <title>Painel Administrativo | Sabor do Quintal</title>
 
     <!-- FAVICON -->
-    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png(v=4)}">
+    <link rel="shortcut icon" type="image/png" th:href="@{/img/favicon.png(v=4)}">
 
     <!-- BOOTSTRAP -->
     <link rel="stylesheet"
@@ -52,7 +53,6 @@
             Dashboard
         </a>
 
-        <!-- LINK PARA GERENCIAR PRODUTOS -->
         <a th:href="@{/admin/produtos}">
             <i class="bi bi-egg-fried"></i>
             Produtos
@@ -89,7 +89,7 @@
             Voltar ao site
         </a>
 
-        <a th:href="@{/inicio}">
+        <a href="#" onclick="sairAdmin(event)">
             <i class="bi bi-box-arrow-left"></i>
             Sair
         </a>
@@ -357,6 +357,43 @@
 <!-- BOOTSTRAP JS -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- LOGOUT ADMINISTRATIVO -->
+
+<script>
+
+    async function sairAdmin(event) {
+
+        event.preventDefault();
+
+        try {
+
+            const resposta = await fetch("/api/auth/admin/logout", {
+                method: "POST"
+            });
+
+            if (resposta.ok) {
+
+                window.location.replace("/admin/login");
+
+            } else {
+
+                alert("Não foi possível encerrar a sessão.");
+
+            }
+
+        } catch (erro) {
+
+            console.error("Erro ao sair:", erro);
+
+            alert("Erro ao conectar com o servidor.");
+
+        }
+
+    }
+
+</script>
 
 </body>
 </html>
