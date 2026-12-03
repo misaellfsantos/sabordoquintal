@@ -23,6 +23,15 @@ public class conta {
     @Column
     private String telefone;
 
+    // Foto do perfil armazenada no MySQL
+    @Lob
+    @Column(name = "foto_perfil", columnDefinition = "LONGBLOB")
+    private byte[] fotoPerfil;
+
+    // Tipo da imagem
+    @Column(name = "tipo_foto_perfil")
+    private String tipoFotoPerfil;
+
     public conta() {
     }
 
@@ -56,6 +65,14 @@ public class conta {
         this.email = email;
     }
 
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
     public String getTelefone() {
         return telefone;
     }
@@ -64,11 +81,19 @@ public class conta {
         this.telefone = telefone;
     }
 
-    public String getSenha() {
-        return senha;
+    public byte[] getFotoPerfil() {
+        return fotoPerfil;
     }
 
-    public void setSenha(String senha) {
-        this.senha = senha;
+    public void setFotoPerfil(byte[] fotoPerfil) {
+        this.fotoPerfil = fotoPerfil;
+    }
+
+    public String getTipoFotoPerfil() {
+        return tipoFotoPerfil;
+    }
+
+    public void setTipoFotoPerfil(String tipoFotoPerfil) {
+        this.tipoFotoPerfil = tipoFotoPerfil;
     }
 }

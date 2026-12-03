@@ -1,4 +1,3 @@
-
 package com.br.sabordoquintal.repository;
 
 import com.br.sabordoquintal.model.pedido;
@@ -18,7 +17,7 @@ public interface RelatorioRepository extends JpaRepository<pedido, Long> {
     @Query("""
         SELECT COALESCE(SUM(p.total), 0)
         FROM pedido p
-        WHERE UPPER(p.status) = 'ENTREGUE'
+        WHERE UPPER(TRIM(p.status)) = 'ENTREGUE'
     """)
     BigDecimal calcularFaturamentoTotal();
 
@@ -26,7 +25,7 @@ public interface RelatorioRepository extends JpaRepository<pedido, Long> {
     @Query("""
         SELECT COUNT(p)
         FROM pedido p
-        WHERE UPPER(p.status) = 'ENTREGUE'
+        WHERE UPPER(TRIM(p.status)) = 'ENTREGUE'
     """)
     Long contarPedidosEntregues();
 
@@ -34,8 +33,9 @@ public interface RelatorioRepository extends JpaRepository<pedido, Long> {
     @Query("""
         SELECT COALESCE(SUM(p.total), 0)
         FROM pedido p
-        WHERE UPPER(p.status) = 'ENTREGUE'
-        AND p.dataPedido BETWEEN :inicio AND :fim
+        WHERE UPPER(TRIM(p.status)) = 'ENTREGUE'
+        AND p.dataPedido >= :inicio
+        AND p.dataPedido < :fim
     """)
     BigDecimal calcularFaturamentoPorPeriodo(
             @Param("inicio") LocalDateTime inicio,
@@ -46,8 +46,9 @@ public interface RelatorioRepository extends JpaRepository<pedido, Long> {
     @Query("""
         SELECT COUNT(p)
         FROM pedido p
-        WHERE UPPER(p.status) = 'ENTREGUE'
-        AND p.dataPedido BETWEEN :inicio AND :fim
+        WHERE UPPER(TRIM(p.status)) = 'ENTREGUE'
+        AND p.dataPedido >= :inicio
+        AND p.dataPedido < :fim
     """)
     Long contarPedidosPorPeriodo(
             @Param("inicio") LocalDateTime inicio,
@@ -58,7 +59,7 @@ public interface RelatorioRepository extends JpaRepository<pedido, Long> {
     @Query("""
         SELECT p
         FROM pedido p
-        WHERE UPPER(p.status) = 'ENTREGUE'
+        WHERE UPPER(TRIM(p.status)) = 'ENTREGUE'
         ORDER BY p.dataPedido DESC
     """)
     List<pedido> listarVendasConcluidas();

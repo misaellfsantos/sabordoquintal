@@ -1,3 +1,4 @@
+
 /* ================= TELA PERFIL ================= */
 
 .tela-perfil {
@@ -41,20 +42,29 @@
     color: #111;
     cursor: pointer;
     line-height: 1;
+    z-index: 2;
 }
 
 .perfil-fechar:hover {
     color: #6b3d22;
 }
 
-.foto-perfil-container {
+/* ================= FOTO DO PERFIL ================= */
+
+.perfil-foto-container {
     position: relative;
-    width: 125px;
-    height: 125px;
-    margin: 0 auto 15px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 20px;
 }
 
-.foto-perfil {
+.perfil-foto {
+    display: block;
     width: 125px;
     height: 125px;
     border-radius: 50%;
@@ -63,24 +73,21 @@
     background-color: #d3d0ce;
 }
 
-.botao-foto {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 3px solid #f4e7cf;
+.perfil-alterar-foto {
+    position: static;
+    display: inline-block;
+    margin: 0;
+    padding: 7px 15px;
+    border: none;
+    border-radius: 20px;
     background-color: #6b3d22;
     color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 13px;
     cursor: pointer;
-    font-size: 18px;
+    transition: 0.2s;
 }
 
-.botao-foto:hover {
+.perfil-alterar-foto:hover {
     background-color: #4f2c18;
 }
 
@@ -88,14 +95,24 @@
     display: none;
 }
 
-.perfil-titulo {
+/* ================= NOME DO CLIENTE ================= */
+
+#perfilNome {
+    position: static;
+    display: block;
+    width: 100%;
+    clear: both;
     font-size: 28px;
     font-weight: bold;
     font-style: italic;
-    margin-bottom: 20px;
+    margin: 0 0 20px;
+    color: #2d241e;
+    text-align: center;
 }
 
-.dados-perfil {
+/* ================= DADOS DO PERFIL ================= */
+
+.perfil-dados {
     background-color: #ead9bd;
     border-radius: 18px;
     padding: 18px;
@@ -103,7 +120,7 @@
     text-align: left;
 }
 
-.dado {
+.perfil-dado {
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -113,23 +130,24 @@
     word-break: break-word;
 }
 
-.dado:last-child {
+.perfil-dado:last-child {
     margin-bottom: 0;
 }
 
-.dado i {
-    font-size: 20px;
+.perfil-dado strong {
     color: #6b3d22;
-    min-width: 25px;
+    min-width: 75px;
 }
 
-.perfil-opcoes {
+/* ================= BOTÕES DO PERFIL ================= */
+
+.perfil-acoes {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.perfil-opcao {
+.perfil-botao {
     width: 100%;
     padding: 13px;
     border: none;
@@ -142,10 +160,11 @@
     cursor: pointer;
     text-decoration: none;
     display: block;
+    text-align: center;
     transition: 0.2s;
 }
 
-.perfil-opcao:hover {
+.perfil-botao:hover {
     background-color: #c9ad89;
     color: #111;
 }
@@ -159,8 +178,7 @@
     background-color: #c95538;
 }
 
-
-/* ================= RESERVAS ================= */
+/* ================= TELA DE RESERVAS ================= */
 
 .tela-reservas {
     position: fixed;
@@ -198,6 +216,7 @@
     font-weight: bold;
     font-style: italic;
     margin-bottom: 25px;
+    color: #2d241e;
 }
 
 .botao-voltar-reservas {
@@ -212,11 +231,14 @@
     font-weight: bold;
     cursor: pointer;
     margin-top: 20px;
+    transition: 0.2s;
 }
 
 .botao-voltar-reservas:hover {
     background-color: #4f2c18;
 }
+
+/* ================= CARD DE RESERVA ================= */
 
 .reserva-item {
     background-color: #ead9bd;
@@ -227,23 +249,25 @@
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+.reserva-item h3,
 .reserva-titulo {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 21px;
     font-weight: bold;
     margin-bottom: 15px;
+    color: #6b3d22;
 }
 
-.reserva-dado {
+.reserva-item p {
     display: flex;
-    gap: 10px;
+    gap: 5px;
     margin-bottom: 8px;
     font-size: 15px;
+    color: #2d241e;
 }
 
-.reserva-dado i {
+.reserva-item p strong {
     color: #6b3d22;
-    min-width: 20px;
 }
 
 .sem-reservas {
@@ -253,8 +277,7 @@
     font-size: 16px;
 }
 
-
-/* ================= RESPONSIVIDADE DO PERFIL ================= */
+/* ================= RESPONSIVIDADE ================= */
 
 @media (max-width: 768px) {
 
@@ -266,5 +289,24 @@
     .reservas-card {
         width: 95%;
         padding: 25px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .perfil-card {
+        padding: 30px 15px;
+    }
+
+    .perfil-dado {
+        font-size: 13px;
+    }
+
+    #perfilNome {
+        font-size: 24px;
+    }
+
+    .titulo-reservas {
+        font-size: 24px;
     }
 }

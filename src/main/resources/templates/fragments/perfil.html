@@ -1,208 +1,125 @@
 
-// ================= PERFIL DO USUÁRIO =================
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
-// CARREGAR DADOS
-function pegarDadosLogin() {
-const nome = localStorage.getItem("nomeUsuario") || "Usuário";
-const email = localStorage.getItem("emailUsuario") || "Não informado";
-const telefone = localStorage.getItem("telefoneUsuario") || "Não informado";
-const foto = localStorage.getItem("usuarioFoto");
+<body>
 
-const perfilNome = document.getElementById("perfilNome");
-const perfilNomeDado = document.getElementById("perfilNomeDado");
-const perfilEmail = document.getElementById("perfilEmail");
-const perfilTelefone = document.getElementById("perfilTelefone");
-const fotoPerfil = document.getElementById("fotoPerfil");
+<!-- ================= TELA DO PERFIL ================= -->
 
-if (perfilNome) perfilNome.textContent = nome;
-if (perfilNomeDado) perfilNomeDado.textContent = nome;
-if (perfilEmail) perfilEmail.textContent = email;
-if (perfilTelefone) perfilTelefone.textContent = telefone;
+<div class="tela-perfil"
+     id="telaPerfil"
+     th:fragment="perfil">
 
-if (foto && fotoPerfil) {
-fotoPerfil.src = foto;
-}
-}
+    <div class="perfil-card">
 
-// ABRIR PERFIL
-function abrirPerfil() {
-const usuarioLogado = localStorage.getItem("usuarioLogado");
+        <!-- BOTÃO FECHAR -->
+        <button type="button"
+                class="perfil-fechar"
+                onclick="fecharPerfil()">
+            &times;
+        </button>
 
-if (usuarioLogado !== "true") {
-alert("Faça login para acessar o perfil.");
-window.location.href = "/login";
-return;
-}
+        <!-- FOTO -->
+        <div class="perfil-foto-container">
 
-pegarDadosLogin();
+            <img id="fotoPerfil"
+                 src="/img/perfil.png"
+                 alt="Foto do perfil"
+                 class="perfil-foto">
 
-const telaPerfil = document.getElementById("telaPerfil");
+            <!-- BOTÃO ALTERAR FOTO -->
+            <button type="button"
+                    class="perfil-alterar-foto"
+                    onclick="document.getElementById('inputFoto').click()">
+                Alterar foto
+            </button>
 
-if (telaPerfil) {
-telaPerfil.classList.add("ativa");
-document.body.style.overflow = "hidden";
-} else {
-console.error("Elemento telaPerfil não encontrado.");
-}
-}
+            <!-- INPUT DA FOTO -->
+            <input type="file"
+                   id="inputFoto"
+                   accept="image/*"
+                   hidden>
 
-// FECHAR PERFIL
-function fecharPerfil() {
-const telaPerfil = document.getElementById("telaPerfil");
+        </div>
 
-if (telaPerfil) {
-telaPerfil.classList.remove("ativa");
-}
+        <!-- NOME -->
+        <h2 id="perfilNome">Usuário</h2>
 
-document.body.style.overflow = "";
-}
+        <div class="perfil-dados">
 
-// ALTERAR FOTO
-function configurarFotoPerfil() {
-const inputFoto = document.getElementById("inputFoto");
+            <div class="perfil-dado">
+                <strong>Nome:</strong>
+                <span id="perfilNomeDado">Não informado</span>
+            </div>
 
-if (!inputFoto) return;
+            <div class="perfil-dado">
+                <strong>E-mail:</strong>
+                <span id="perfilEmail">Não informado</span>
+            </div>
 
-inputFoto.addEventListener("change", function () {
-const arquivo = this.files[0];
+            <div class="perfil-dado">
+                <strong>Telefone:</strong>
+                <span id="perfilTelefone">Não informado</span>
+            </div>
 
-if (!arquivo) return;
+        </div>
 
-if (!arquivo.type.startsWith("image/")) {
-alert("Selecione uma imagem válida.");
-return;
-}
+        <!-- BOTÕES -->
+        <div class="perfil-acoes">
 
-const leitor = new FileReader();
+            <button type="button"
+                    class="perfil-botao"
+                    onclick="abrirReservas()">
+                Minhas reservas
+            </button>
 
-leitor.onload = function (evento) {
-const foto = evento.target.result;
+            <a th:href="@{/cardapio}"
+               class="perfil-botao">
+                Ver cardápio
+            </a>
 
-document.getElementById("fotoPerfil").src = foto;
-localStorage.setItem("usuarioFoto", foto);
-};
+            <button type="button"
+                    class="perfil-botao perfil-sair"
+                    onclick="sairDaConta()">
+                Sair da conta
+            </button>
 
-leitor.readAsDataURL(arquivo);
-});
-}
+        </div>
 
-// ABRIR MINHAS RESERVAS
-async function abrirReservas() {
-const telaReservas = document.getElementById("telaReservas");
-const lista = document.getElementById("listaReservas");
+    </div>
 
-if (!telaReservas || !lista) {
-alert("Área de reservas não encontrada.");
-return;
-}
+</div>
 
-telaReservas.classList.add("ativa");
-lista.textContent = "Carregando reservas...";
 
-const telefone = localStorage.getItem("telefoneUsuario");
+<!-- ================= MINHAS RESERVAS ================= -->
 
-if (!telefone) {
-lista.textContent = "Telefone não encontrado.";
-return;
-}
+<div class="tela-reservas" id="telaReservas">
 
-try {
-const resposta = await fetch(
-"/api/reservas/minhas?telefone=" +
-encodeURIComponent(telefone)
-);
+    <div class="reservas-card">
 
-if (!resposta.ok) {
-throw new Error("Erro ao buscar reservas.");
-}
+        <button type="button"
+                class="perfil-fechar"
+                onclick="fecharReservas()">
+            &times;
+        </button>
 
-const reservas = await resposta.json();
-mostrarReservas(reservas);
+        <h2 class="titulo-reservas">
+            Minhas reservas
+        </h2>
 
-} catch (erro) {
-console.error(erro);
-lista.textContent = "Não foi possível carregar suas reservas.";
-}
-}
+        <div id="listaReservas">
+            Carregando reservas...
+        </div>
 
-// MOSTRAR RESERVAS
-function mostrarReservas(reservas) {
-const lista = document.getElementById("listaReservas");
+        <button type="button"
+                class="botao-voltar-reservas"
+                onclick="fecharReservas()">
+            Voltar para o perfil
+        </button>
 
-if (!lista) return;
+    </div>
 
-lista.innerHTML = "";
+</div>
 
-if (!reservas || reservas.length === 0) {
-lista.textContent = "Você ainda não possui reservas.";
-return;
-}
-
-reservas.forEach(reserva => {
-const card = document.createElement("div");
-card.className = "reserva-item";
-
-const data = reserva.dataReserva
-? reserva.dataReserva.split("-").reverse().join("/")
-: "Não informada";
-
-const campos = [
-["Data", data],
-["Horário", reserva.horario || "Não informado"],
-["Pessoas", reserva.quantidadePessoas || "Não informado"],
-["Ambiente", reserva.ambiente || "Não informado"],
-["Mesa", reserva.mesa || "Não informada"],
-["Status", reserva.status || "PENDENTE"]
-];
-
-const titulo = document.createElement("h3");
-titulo.textContent = "Minha reserva";
-card.appendChild(titulo);
-
-campos.forEach(([nome, valor]) => {
-const p = document.createElement("p");
-const strong = document.createElement("strong");
-
-strong.textContent = nome + ": ";
-p.appendChild(strong);
-p.appendChild(document.createTextNode(valor));
-card.appendChild(p);
-});
-
-lista.appendChild(card);
-});
-}
-
-// FECHAR RESERVAS
-function fecharReservas() {
-const telaReservas = document.getElementById("telaReservas");
-
-if (telaReservas) {
-telaReservas.classList.remove("ativa");
-}
-}
-
-// SAIR DA CONTA
-function sairDaConta() {
-if (!confirm("Deseja realmente sair da sua conta?")) {
-return;
-}
-
-localStorage.removeItem("usuarioLogado");
-fecharPerfil();
-
-window.location.href = "/login";
-}
-
-// INICIALIZAÇÃO
-document.addEventListener("DOMContentLoaded", function () {
-configurarFotoPerfil();
-pegarDadosLogin();
-
-document.addEventListener("keydown", function (evento) {
-if (evento.key === "Escape") {
-fecharReservas();
-fecharPerfil();
-}
-});
-});
+</body>
+</html>
