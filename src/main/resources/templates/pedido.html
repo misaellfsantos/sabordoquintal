@@ -16,18 +16,13 @@
 
     <title>Sabor do Quintal - Pedido</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <!-- CSS compartilhado -->
     <link rel="stylesheet" th:href="@{/css/base.css}">
-
-    <!-- CSS da página de pedidos -->
     <link rel="stylesheet" th:href="@{/css/pedido.css}">
     <link rel="stylesheet" th:href="@{/css/perfil.css}">
 
@@ -69,31 +64,25 @@
 
             <div id="listaPratos"></div>
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn-adicionar"
                     onclick="adicionarPrato()">
-
                 + Adicionar outro prato
-
             </button>
 
         </div>
 
-        <!-- BEBIDAS -->
+        <!-- BEBIDAS OPCIONAIS -->
         <div class="secao-pedido">
 
-            <h3>🥤 Escolha suas bebidas</h3>
+            <h3>🥤 Escolha suas bebidas (opcional)</h3>
 
             <div id="listaBebidas"></div>
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn-adicionar"
                     onclick="adicionarBebida()">
-
                 + Adicionar outra bebida
-
             </button>
 
         </div>
@@ -107,21 +96,15 @@
         <!-- BOTÕES -->
         <div class="botoes-final">
 
-            <a
-                    th:href="@{/cardapio}"
-                    class="btn btn-voltar">
-
+            <a th:href="@{/cardapio}"
+               class="btn btn-voltar">
                 VOLTAR
-
             </a>
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn btn-continuar"
                     onclick="continuar()">
-
                 CONTINUAR
-
             </button>
 
         </div>
@@ -155,22 +138,16 @@
 
         <div class="botoes-final">
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn btn-voltar"
                     onclick="voltarPedido()">
-
                 VOLTAR
-
             </button>
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn btn-continuar"
                     onclick="mostrarNota()">
-
                 NOTA FISCAL
-
             </button>
 
         </div>
@@ -218,30 +195,22 @@
         <hr>
 
         <div class="linha-nota">
-
             <strong>Total</strong>
             <strong id="totalNota"></strong>
-
         </div>
 
         <div class="botoes-final botoes-nota">
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn btn-voltar"
                     onclick="voltarFinal()">
-
                 VOLTAR
-
             </button>
 
-            <button
-                    type="button"
+            <button type="button"
                     class="btn btn-continuar"
                     onclick="imprimirNota()">
-
                 IMPRIMIR
-
             </button>
 
         </div>
@@ -346,15 +315,10 @@
 
     };
 
-
     function pratosDoDia() {
-
         const dia = new Date().getDay();
-
         return cardapioSemanal[dia] || [];
-
     }
-
 
     function nomeDia() {
 
@@ -369,9 +333,7 @@
         ];
 
         return dias[new Date().getDay()];
-
     }
-
 
     const pratos = pratosDoDia();
 
@@ -523,9 +485,8 @@
 
                 <label>Prato</label>
 
-                <select
-                    class="select-prato"
-                    onchange="calcularTotal()">
+                <select class="select-prato"
+                        onchange="calcularTotal()">
 
                     ${opcoesPratos()}
 
@@ -539,40 +500,34 @@
                     Retirar ingredientes / observações
                 </label>
 
-                <input
-                    type="text"
-                    class="campo-observacao"
-                    placeholder="Ex.: sem cebola, sem tomate..."
-                    maxlength="150"
-                    oninput="calcularTotal()">
+                <input type="text"
+                       class="campo-observacao"
+                       placeholder="Ex.: sem cebola, sem tomate..."
+                       maxlength="150"
+                       oninput="calcularTotal()">
 
             </div>
 
             <div class="quantidade">
 
-                <button
-                    type="button"
-                    onclick="alterarQuantidadeItem(this, -1)">
+                <button type="button"
+                        onclick="alterarQuantidadeItem(this, -1)">
                     −
                 </button>
 
                 <span>1</span>
 
-                <button
-                    type="button"
-                    onclick="alterarQuantidadeItem(this, 1)">
+                <button type="button"
+                        onclick="alterarQuantidadeItem(this, 1)">
                     +
                 </button>
 
             </div>
 
-            <button
-                type="button"
-                class="btn-remover"
-                onclick="removerItem(this)">
-
+            <button type="button"
+                    class="btn-remover"
+                    onclick="removerItem(this)">
                 Remover
-
             </button>
 
         `;
@@ -602,9 +557,8 @@
 
                 <label>Bebida</label>
 
-                <select
-                    class="select-bebida"
-                    onchange="verificarSuco(this)">
+                <select class="select-bebida"
+                        onchange="verificarSuco(this)">
 
                     ${opcoesBebidas()}
 
@@ -616,9 +570,8 @@
 
                 <label>Sabor do suco</label>
 
-                <select
-                    class="select-sabor"
-                    onchange="calcularTotal()">
+                <select class="select-sabor"
+                        onchange="calcularTotal()">
 
                     ${opcoesSabores()}
 
@@ -632,40 +585,34 @@
                     Retirar ingredientes / observações
                 </label>
 
-                <input
-                    type="text"
-                    class="campo-observacao"
-                    placeholder="Ex.: sem gelo, sem açúcar..."
-                    maxlength="150"
-                    oninput="calcularTotal()">
+                <input type="text"
+                       class="campo-observacao"
+                       placeholder="Ex.: sem gelo, sem açúcar..."
+                       maxlength="150"
+                       oninput="calcularTotal()">
 
             </div>
 
             <div class="quantidade">
 
-                <button
-                    type="button"
-                    onclick="alterarQuantidadeItem(this, -1)">
+                <button type="button"
+                        onclick="alterarQuantidadeItem(this, -1)">
                     −
                 </button>
 
                 <span>1</span>
 
-                <button
-                    type="button"
-                    onclick="alterarQuantidadeItem(this, 1)">
+                <button type="button"
+                        onclick="alterarQuantidadeItem(this, 1)">
                     +
                 </button>
 
             </div>
 
-            <button
-                type="button"
-                class="btn-remover"
-                onclick="removerItem(this)">
-
+            <button type="button"
+                    class="btn-remover"
+                    onclick="removerItem(this)">
                 Remover
-
             </button>
 
         `;
@@ -817,15 +764,10 @@
                 itens.push({
 
                     nome: produto.nome,
-
                     preco: produto.preco,
-
                     quantidade: quantidade,
-
                     subtotal: produto.preco * quantidade,
-
                     observacao: observacao,
-
                     sabor: sabor
 
                 });
@@ -903,87 +845,123 @@
     async function continuar() {
 
         const listaPratos = pegarItens(".select-prato", pratos);
+
         const listaBebidas = pegarItens(".select-bebida", bebidas);
 
+        // Pelo menos um prato é obrigatório.
+        // Bebidas são opcionais.
+
         if (listaPratos.length === 0) {
+
             alert("Selecione pelo menos um prato.");
+
             return;
+
         }
 
-        if (listaBebidas.length === 0) {
-            alert("Selecione pelo menos uma bebida.");
-            return;
-        }
+        // Só exige sabor quando o cliente escolhe suco natural.
 
         const sucoSemSabor = listaBebidas.some(
             bebida => bebida.nome === "Suco natural" && bebida.sabor === ""
         );
 
         if (sucoSemSabor) {
+
             alert("Selecione o sabor de todos os sucos naturais.");
+
             return;
+
         }
 
         // Verifica se o cliente está conectado.
+
         if (localStorage.getItem("usuarioLogado") !== "true") {
+
             alert("Faça login para realizar seu pedido.");
+
             window.location.href = "/login";
+
             return;
+
         }
 
-        // Dados gravados pelo login/cadastro do site.
         const nome = localStorage.getItem("nomeUsuario") || "";
+
         const email = localStorage.getItem("emailUsuario") || "";
+
         const telefone = localStorage.getItem("telefoneUsuario") || "";
 
         if (!nome.trim() || !email.trim()) {
+
             alert("Não foi possível identificar seus dados. Faça login novamente.");
+
             window.location.href = "/login";
+
             return;
+
         }
 
         const totalCalculado =
             listaPratos.reduce((soma, item) => soma + item.subtotal, 0) +
             listaBebidas.reduce((soma, item) => soma + item.subtotal, 0);
 
-        // Mantém os produtos cadastrados neste próprio JavaScript.
-        // O backend recebe os dados e grava o pedido e seus itens no MySQL.
+        // Dados enviados ao backend.
+
         const dadosPedido = {
+
             nome: nome,
             email: email,
             telefone: telefone,
+
             pratos: listaPratos.map(item => ({
+
                 nome: item.nome,
                 preco: Number(item.preco),
                 quantidade: Number(item.quantidade),
                 observacao: item.observacao || "",
                 sabor: item.sabor || ""
+
             })),
+
             bebidas: listaBebidas.map(item => ({
+
                 nome: item.nome,
                 preco: Number(item.preco),
                 quantidade: Number(item.quantidade),
                 observacao: item.observacao || "",
                 sabor: item.sabor || ""
+
             }))
+
         };
 
-        const botaoContinuar = document.querySelector(".btn-continuar");
+        const botaoContinuar = document.querySelector(
+            "#telaPedido .btn-continuar"
+        );
 
         if (botaoContinuar) {
+
             botaoContinuar.disabled = true;
+
             botaoContinuar.textContent = "ENVIANDO...";
+
         }
 
         try {
 
             const resposta = await fetch("/api/pedidos", {
+
                 method: "POST",
+
                 headers: {
+
                     "Content-Type": "application/json",
                     "Accept": "application/json"
+
                 },
+
                 body: JSON.stringify(dadosPedido)
+
             });
 
             const textoResposta = await resposta.text();
@@ -991,29 +969,42 @@
             let resultado = {};
 
             if (textoResposta) {
+
                 try {
+
                     resultado = JSON.parse(textoResposta);
+
                 } catch (erroParse) {
-                    resultado = { mensagem: textoResposta };
+
+                    resultado = {
+                        mensagem: textoResposta
+                    };
+
                 }
+
             }
 
             if (!resposta.ok) {
+
                 throw new Error(
                     resultado.detail ||
                     resultado.message ||
                     resultado.mensagem ||
                     "Não foi possível salvar o pedido. Verifique o servidor."
                 );
+
             }
 
-            // Só gera o número local e mostra a confirmação depois que o
-            // servidor confirmar que o pedido foi gravado.
+            // Gera o número depois da confirmação do servidor.
+
             const numeroPedido = gerarNumeroPedido();
 
-            const totalFinal = Number(resultado.total ?? totalCalculado);
+            const totalFinal = Number(
+                resultado.total ?? totalCalculado
+            );
 
             const pedido = {
+
                 idBanco: resultado.id,
                 numeroPedido: numeroPedido,
                 nomeCliente: nome,
@@ -1021,6 +1012,7 @@
                 pratos: listaPratos,
                 bebidas: listaBebidas,
                 total: totalFinal
+
             };
 
             localStorage.setItem(
@@ -1034,14 +1026,20 @@
             document.getElementById("resumoPratos").innerHTML =
                 gerarResumo(listaPratos);
 
+            // Se não houver bebidas, mostra uma mensagem no resumo.
+
             document.getElementById("resumoBebidas").innerHTML =
-                gerarResumo(listaBebidas);
+                listaBebidas.length > 0
+                    ? gerarResumo(listaBebidas)
+                    : "<p>Nenhuma bebida selecionada.</p>";
 
             document.getElementById("totalFinal").textContent =
                 formatarDinheiro(totalFinal);
 
             document.getElementById("telaPedido").style.display = "none";
+
             document.getElementById("telaNota").style.display = "none";
+
             document.getElementById("telaFinal").style.display = "block";
 
         } catch (erro) {
@@ -1053,11 +1051,15 @@
         } finally {
 
             if (botaoContinuar) {
+
                 botaoContinuar.disabled = false;
+
                 botaoContinuar.textContent = "CONTINUAR";
+
             }
 
         }
+
     }
 
 
@@ -1152,7 +1154,9 @@
         const pedido = JSON.parse(dados);
 
         document.getElementById("clienteNota").textContent =
-            pedido.nomeCliente || localStorage.getItem("nomeUsuario") || "Cliente";
+            pedido.nomeCliente ||
+            localStorage.getItem("nomeUsuario") ||
+            "Cliente";
 
         document.getElementById("numeroNota").textContent =
             pedido.numeroPedido;
@@ -1164,7 +1168,9 @@
             gerarNotaItens(pedido.pratos);
 
         document.getElementById("notaBebidas").innerHTML =
-            gerarNotaItens(pedido.bebidas);
+            pedido.bebidas && pedido.bebidas.length > 0
+                ? gerarNotaItens(pedido.bebidas)
+                : "<p>Nenhuma bebida selecionada.</p>";
 
         document.getElementById("totalNota").textContent =
             formatarDinheiro(pedido.total);
@@ -1278,5 +1284,4 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-
 </html>
