@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Controller
@@ -83,6 +84,41 @@ public class ReservaController {
         model.addAttribute("reservas", reservas);
 
         return "admin/reservas";
+    }
+
+    // ================= ATUALIZAR STATUS DA RESERVA =================
+
+    @PostMapping("/admin/reservas/atualizar-status/{id}")
+    public String atualizarStatus(
+            @PathVariable Long id,
+            @RequestParam String status) {
+
+        Set<String> statusPermitidos = Set.of(
+                "PENDENTE",
+                "CONFIRMADA",
+                "CONCLUIDA",
+                "CANCELADA"
+        );
+
+        if (status == null ||
+                !statusPermitidos.contains(status.trim().toUpperCase())) {
+
+            return "redirect:/admin/reservas?erro";
+        }
+
+        try {
+
+            reservaService.atualizarStatus(
+                    id,
+                    status.trim().toUpperCase()
+            );
+
+            return "redirect:/admin/reservas?sucesso";
+
+        } catch (IllegalArgumentException e) {
+
+            return "redirect:/admin/reservas?erro";
+        }
     }
 
     // ================= EXCLUIR RESERVA =================
